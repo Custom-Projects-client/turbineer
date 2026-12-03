@@ -1,0 +1,80 @@
+// =============================================================================
+// Design tokens — derived from the reference stylesheet (style-en.css)
+//   --primary-shade1: 146,113,219  → $purple
+//   --primary-shade2: 46,34,53     → $plum
+//   --secondary-shade1: 212,252,136 → $lime
+// =============================================================================
+
+// Brand palette
+$purple: #9271db;
+$purple-600: #7d5cc9;
+$purple-300: #b5a5d8;
+$plum: #2e2235;
+$plum-800: #251b2b;
+$plum-900: #1b1420;
+$lime: #d4fc88;
+$lime-600: #c3ef6d;
+$lavender: #e9e3f8;
+$lavender-50: #f8f5ff;
+
+// Neutrals
+$white: #ffffff;
+$black: #000000;
+$ink: #16121a;
+$text: #5e5f62;
+$text-muted: #8a8590;
+$grey-50: #f7f7f8;
+$grey-100: #f2f2f2;
+$grey-200: #e7e7e7;
+$grey-300: #dadada;
+$border: rgba($plum, 0.12);
+$border-light: rgba($white, 0.16);
+
+// Typography
+$font-display-light: 'AcwaHeadline Light', 'Segoe UI', system-ui, sans-serif;
+$font-display: 'AcwaHeadline', 'Segoe UI', system-ui, sans-serif;
+$font-display-bold: 'AcwaHeadline Bold', 'Segoe UI', system-ui, sans-serif;
+$font-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
+
+// Radii (reference: --common-radius 12px, card 4px)
+$radius-sm: 4px;
+$radius: 12px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+// Spacing scale
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+$space-9: 6rem;
+
+// Motion
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$duration-fast: 0.2s;
+$duration: 0.35s;
+$duration-slow: 0.7s;
+
+// Elevation
+$shadow-sm: 0 2px 8px rgba($plum, 0.06);
+$shadow: 0 12px 32px rgba($plum, 0.1);
+$shadow-lg: 0 24px 60px rgba($plum, 0.18);
+
+// Layout
+$container-max: 1360px;
+$header-height: 96px;
+$header-height-compact: 76px;
+
+// Breakpoints
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1440px,
+);

@@ -1,0 +1,15 @@
+<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="45" cy="45" r="45" fill="#9372DB"/>
+<g clip-path="url(#clip0_2961_5855)">
+<path d="M25 39C25 44.3043 27.1071 49.3914 30.8579 53.1421C34.6086 56.8929 39.6957 59 45 59C50.3043 59 55.3914 56.8929 59.1421 53.1421C62.8929 49.3914 65 44.3043 65 39" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 59C45 53.6957 47.1071 48.6086 50.8579 44.8579C54.6086 41.1071 59.6957 39 65 39" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 39C27.6264 39 30.2272 39.5173 32.6537 40.5224C35.0802 41.5275 37.285 43.0007 39.1421 44.8579C40.9993 46.715 42.4725 48.9198 43.4776 51.3463C44.4827 53.7728 45 56.3736 45 59" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 29C47.0156 30.9241 48.593 33.2598 49.6249 35.8482C50.6568 38.4366 51.119 41.217 50.98 44" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.0163 44C38.8774 41.217 39.3396 38.4366 40.3715 35.8482C41.4034 33.2598 42.9808 30.9241 44.9963 29" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2961_5855">
+<rect width="48" height="48" fill="white" transform="translate(21 21)"/>
+</clipPath>
+</defs>
+</svg>

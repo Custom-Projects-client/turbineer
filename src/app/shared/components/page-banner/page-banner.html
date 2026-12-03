@@ -1,0 +1,45 @@
+<section class="banner">
+  <div class="banner__media">
+    <img [src]="src()" [alt]="image().alt" fetchpriority="high" decoding="async" />
+  </div>
+
+  <div class="wrapper banner__inner">
+    <div class="banner__content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a routerLink="/">Home</a></li>
+          @if (parent()) {
+            <li>{{ parent() }}</li>
+          }
+          <li aria-current="page">{{ title() }}</li>
+        </ol>
+      </nav>
+      <h1 class="banner__title">{{ title() }}</h1>
+      @if (subtitle()) {
+        <p class="banner__subtitle">{{ subtitle() }}</p>
+      }
+    </div>
+
+    <div class="mosaic" aria-hidden="true">
+      @for (tile of tiles(); track $index) {
+        <div class="mosaic__tile" [style.--tile-opacity]="tile.opacity" [style.--i]="$index">
+          @if (tile.stat; as stat) {
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (stats().length) {
+    <dl class="banner__stats-mobile">
+      @for (stat of stats(); track stat.label) {
+        <div>
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  }
+</section>

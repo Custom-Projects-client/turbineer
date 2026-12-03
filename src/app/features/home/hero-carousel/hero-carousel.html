@@ -1,0 +1,87 @@
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  @for (slide of slides(); track slide.title; let i = $index) {
+    <div
+      class="slide"
+      [class.is-active]="current() === i"
+      role="group"
+      aria-roledescription="slide"
+      [attr.aria-label]="i + 1 + ' of ' + slides().length"
+      [attr.aria-hidden]="current() !== i"
+      [attr.inert]="current() === i ? null : ''"
+    >
+      <div class="slide__media">
+        <img
+          [src]="isMobile() && slide.image.mobileSrc ? slide.image.mobileSrc : slide.image.src"
+          [alt]="slide.image.alt"
+          [attr.fetchpriority]="i === 0 ? 'high' : null"
+          [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+          decoding="async"
+          draggable="false"
+        />
+      </div>
+
+      <div class="wrapper slide__inner">
+        <div class="slide__caption">
+          @if (slide.eyebrow) {
+            <p class="eyebrow eyebrow--light">{{ slide.eyebrow }}</p>
+          }
+          @if (i === 0) {
+            <h1 class="slide__title">{{ slide.title }}</h1>
+          } @else {
+            <h2 class="slide__title">{{ slide.title }}</h2>
+          }
+          <p class="slide__text">{{ slide.text }}</p>
+          <a class="btn btn--primary" [routerLink]="slide.cta.route" [fragment]="slide.cta.fragment">
+            {{ slide.cta.label }}
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="wrapper hero__controls">
+    <div class="hero__dots" role="tablist" aria-label="Choose slide">
+      @for (slide of slides(); track slide.title; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="hero__dot"
+          [class.is-active]="current() === i"
+          [attr.aria-selected]="current() === i"
+          [attr.aria-label]="'Show slide ' + (i + 1)"
+          (click)="goTo(i)"
+        >
+          <span class="hero__dot-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <span class="hero__dot-bar">
+            @if (current() === i) {
+              @for (c of [cycle()]; track c) {
+                <span
+                  class="hero__dot-fill"
+                  [class.is-paused]="paused() || hovering()"
+                  [style.animation-duration.ms]="interval()"
+                ></span>
+              }
+            }
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="hero__arrows">
+      <button type="button" class="hero__arrow" (click)="togglePause()" [attr.aria-label]="paused() ? 'Play slideshow' : 'Pause slideshow'">
+        <app-icon [name]="paused() ? 'play' : 'pause'" [size]="16" />
+      </button>
+      <button type="button" class="hero__arrow" (click)="prev()" aria-label="Previous slide">
+        <app-icon name="arrow-left" [size]="18" />
+      </button>
+      <button type="button" class="hero__arrow" (click)="next()" aria-label="Next slide">
+        <app-icon name="arrow-right" [size]="18" />
+      </button>
+    </div>
+  </div>
+
+  <a class="hero__scroll" routerLink="/" fragment="who-we-are" aria-label="Scroll to content">
+    <span></span>
+  </a>
+</section>

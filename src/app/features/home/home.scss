@@ -1,0 +1,351 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ------------------------------------------------------------------ Who we are
+.who__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+
+  @include up(lg) {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 5rem;
+  }
+}
+
+.who__content {
+  max-width: 600px;
+
+  .lead {
+    margin-bottom: 1rem;
+  }
+
+  > p:not(.lead):not(.eyebrow) {
+    margin-bottom: 2rem;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid $border;
+  border-left: 1px solid $border;
+
+  @include up(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Reference: .who-we-are-right .box
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.4rem 1.1rem;
+  border-right: 1px solid $border;
+  border-bottom: 1px solid $border;
+  transition: background-color $duration $ease-out;
+
+  @include hover {
+    background: $lavender-50;
+  }
+
+  &:last-child {
+    @include up(lg) {
+      grid-column: span 2;
+    }
+  }
+
+  &__icon {
+    color: $purple;
+  }
+
+  &__value {
+    display: block;
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.75rem);
+    line-height: 1.1;
+    color: $plum;
+
+    @include up(sm) {
+      white-space: nowrap;
+    }
+  }
+
+  &__label {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: $purple;
+  }
+}
+
+// ------------------------------------------------------------------ What we do
+.what {
+  display: grid;
+  background: $grey-200;
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.what__media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  @include up(lg) {
+    aspect-ratio: auto;
+    min-height: 720px;
+  }
+
+  > img {
+    @include cover-image;
+  }
+}
+
+.what__mosaic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+
+  span {
+    background: rgba($plum, var(--o));
+  }
+}
+
+.what__cards {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 66.67%;
+  height: 33.34%;
+}
+
+// Reference: .card-block.card-2 / .card-3
+.what__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.9rem, 2vw, 2rem);
+
+  &-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+
+    app-icon {
+      width: clamp(24px, 3vw, 32px);
+      height: auto;
+    }
+  }
+
+  strong {
+    font-family: $font-display-bold;
+    font-weight: 400;
+    font-size: clamp(1.05rem, 0.7rem + 1.3vw, 1.75rem);
+    line-height: 1.1;
+
+    small {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: $font-body;
+      font-size: 0.75rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+  }
+
+  &--dark {
+    background: $plum;
+    color: $white;
+  }
+
+  &--light {
+    background: #bdbdbd;
+    color: $plum;
+  }
+}
+
+.what__content {
+  display: flex;
+  align-items: center;
+  padding: clamp(3.5rem, 2rem + 4vw, 6rem) clamp(1.25rem, 5vw, 6rem);
+
+  > div {
+    max-width: 560px;
+  }
+
+  .lead {
+    margin-bottom: 2rem;
+  }
+}
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: $radius;
+    background: rgba($white, 0.65);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $plum;
+    transition: all $duration $ease-out;
+
+    app-icon {
+      color: $purple;
+    }
+
+    @include hover {
+      background: $white;
+      box-shadow: $shadow-sm;
+      transform: translateX(4px);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Feature bands
+.feature-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 100vh, 900px);
+  padding-block: 6rem;
+  overflow: hidden;
+  color: rgba($white, 0.88);
+
+  &__bg {
+    @include cover-image;
+    z-index: -2;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba($plum-900, 0.75) 0%, rgba($plum-900, 0.2) 60%, rgba($plum-900, 0) 100%);
+
+    @include down(md) {
+      background: rgba($plum-900, 0.6);
+    }
+  }
+
+  &__content {
+    max-width: 560px;
+
+    > p {
+      font-size: 1.0625rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__targets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-bottom: 2.25rem;
+    border-radius: $radius;
+    overflow: hidden;
+    background: rgba($white, 0.2);
+
+    li {
+      display: flex;
+      flex-direction: column;
+      padding: 1.1rem 1rem;
+      background: rgba($plum, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    strong {
+      font-family: $font-display-bold;
+      font-weight: 400;
+      font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+      line-height: 1.1;
+      color: $lime;
+    }
+
+    span {
+      margin-top: 0.3rem;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+  }
+
+  &--life::before {
+    background: linear-gradient(270deg, rgba($plum-900, 0.75) 0%, rgba($plum-900, 0.2) 60%, rgba($plum-900, 0) 100%);
+
+    @include down(md) {
+      background: rgba($plum-900, 0.6);
+    }
+  }
+
+  &--life .wrapper {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.life-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 1.75rem;
+
+  > app-icon {
+    color: $lime;
+  }
+
+  strong {
+    display: block;
+    font-family: $font-display-bold;
+    font-weight: 400;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: $lime;
+  }
+
+  span {
+    font-size: 0.9rem;
+  }
+}
+
+// ------------------------------------------------------------------ Grids
+.industry-grid {
+  display: grid;
+  gap: 1.5rem;
+
+  @include up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

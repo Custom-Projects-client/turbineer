@@ -1,0 +1,205 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.channels {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 2rem;
+  border-radius: $radius;
+  background: rgba($white, 0.85);
+  border: 1px solid $border;
+  backdrop-filter: blur(6px);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.25rem;
+    border-radius: $radius;
+    background: $lavender;
+    color: $purple;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    color: $plum;
+  }
+
+  &__text {
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $plum;
+  }
+
+  a {
+    width: fit-content;
+    font-weight: 600;
+    color: $purple;
+    word-break: break-all;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Offices
+.offices {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.office {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: $radius;
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition:
+    transform $duration $ease-out,
+    box-shadow $duration $ease-out;
+
+  @include hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow;
+  }
+
+  &__country {
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $purple;
+  }
+
+  h3 {
+    margin-bottom: 0.25rem;
+    font-family: $font-display-light;
+    font-size: 2rem;
+    color: $plum;
+  }
+
+  &__name {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  &__links {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid $border;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $ink;
+      word-break: break-all;
+
+      app-icon {
+        color: $purple;
+      }
+
+      &:hover {
+        color: $purple;
+      }
+    }
+  }
+
+  &--hq {
+    background: $plum;
+    color: rgba($white, 0.75);
+
+    @include up(lg) {
+      grid-row: span 2;
+      justify-content: flex-end;
+      background:
+        linear-gradient(180deg, rgba($plum, 0.2), rgba($plum, 0.95) 65%),
+        url('/assets/images/sections/contact-hq.webp') center / cover;
+    }
+
+    .office__country {
+      color: $lime;
+    }
+
+    h3 {
+      color: $white;
+    }
+
+    .office__links {
+      border-color: $border-light;
+
+      a {
+        color: $white;
+
+        app-icon {
+          color: $lime;
+        }
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Inquiry
+.inquiry {
+  display: grid;
+  gap: 3rem;
+
+  @include up(lg) {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 5rem;
+  }
+
+  &__aside {
+    a {
+      color: $purple;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__points {
+    grid-template-columns: 1fr !important;
+  }
+
+  &__panel {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: $radius-lg;
+    background: $lavender-50;
+  }
+}
+
+// ------------------------------------------------------------------ Client / engineer splits
+
+.split__cta {
+  margin-top: 2rem;
+}

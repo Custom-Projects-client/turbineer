@@ -1,0 +1,183 @@
+<app-page-banner
+  title="About us"
+  subtitle="Global expertise. Precision manpower. Operational excellence."
+  [image]="banner"
+  [stats]="[
+    { value: '5', label: 'Equipment specialisms' },
+    { value: '3', label: 'Core industries' },
+    { value: '13', label: 'Specialist roles' }
+  ]"
+/>
+
+<!-- ============================================================ Who we are -->
+<section id="who-we-are" class="section">
+  <div class="wrapper intro">
+    <h2 class="intro__statement" appReveal>
+      Turbineer Industrial Services Private Limited is a specialist technical manpower and engineering services
+      company focused on the global power generation, petrochemical, and oil &amp; gas industries.
+    </h2>
+    <div class="intro__body" appReveal="150">
+      <p>
+        We deploy qualified and experienced rotating equipment specialists to support critical industrial operations
+        worldwide. From turbine installation and commissioning to compressor overhauls and mechanical seal maintenance,
+        we connect businesses with the technical expertise required to maintain operational reliability and maximise
+        equipment performance.
+      </p>
+      <p>
+        Our commitment is simple: delivering the right expertise, at the right time, wherever critical rotating
+        equipment operations demand it.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <ol class="model">
+      @for (p of pillars; track p.title; let i = $index) {
+        <li class="model__step" [appReveal]="i * 120">
+          <span class="model__num">0{{ i + 1 }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ Equipment expertise -->
+<section id="expertise" class="section section--tint">
+  <div class="wrapper">
+    <div class="purpose">
+      <figure class="purpose__card" appReveal data-reveal="left">
+        <img src="assets/images/sections/purpose-uptime.webp" alt="Technician inspecting the fan stage of a turbine engine" loading="lazy" />
+        <figcaption>
+          <p class="eyebrow eyebrow--light">Our belief</p>
+          <h3>When uptime is non-negotiable, expertise makes the difference.</h3>
+        </figcaption>
+      </figure>
+      <figure class="purpose__card" appReveal="150" data-reveal="right">
+        <img src="assets/images/sections/purpose-expertise.webp" alt="Technician inspecting turbine components by hand" loading="lazy" />
+        <figcaption>
+          <p class="eyebrow eyebrow--light">Our commitment</p>
+          <h3>The right expertise, at the right time, wherever critical rotating equipment operations demand it.</h3>
+        </figcaption>
+      </figure>
+    </div>
+
+    <app-section-heading
+      eyebrow="Our equipment expertise"
+      title="Specialists across every critical machine."
+      intro="We provide experienced technical professionals across a comprehensive range of rotating equipment, supporting installation, commissioning, maintenance, inspection, troubleshooting, and major overhauls."
+    />
+
+    <ol class="principles">
+      @for (e of equipment; track e.id; let i = $index) {
+        <li class="principle" [id]="e.id" [appReveal]="(i % 3) * 80">
+          <div class="principle__top">
+            <span class="principle__icon"><app-icon [name]="e.icon" [size]="34" [strokeWidth]="1.6" /></span>
+            <span class="principle__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          </div>
+          <h3>{{ e.name }}</h3>
+          <p>{{ e.text }}</p>
+          @if (e.capabilities) {
+            <p class="principle__label">Key capabilities</p>
+            <ul class="principle__list">
+              @for (c of e.capabilities; track c) {
+                <li>{{ c }}</li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ Technical disciplines -->
+<section id="disciplines" class="section">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="Our technical disciplines"
+      title="Rotating equipment engineering specialists."
+      intro="Our specialist network covers the essential technical disciplines required to support critical industrial machinery."
+    />
+
+    @for (d of disciplines; track d.title; let odd = $odd) {
+      <article class="value" [class.value--reverse]="odd">
+        <div class="value__media" appReveal [attr.data-reveal]="odd ? 'right' : 'left'">
+          <img [src]="d.image.src" [alt]="d.image.alt" loading="lazy" />
+        </div>
+        <div class="value__body" appReveal="150">
+          <span class="value__index">0{{ $index + 1 }}</span>
+          <h3>{{ d.title }}</h3>
+          <p>{{ d.text }}</p>
+          <ul class="checklist value__roles">
+            @for (r of d.roles; track r) {
+              <li><app-icon name="check" [size]="16" /> {{ r }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+
+    <p class="disciplines__note" appReveal>
+      Our objective is to provide technically competent professionals who understand the equipment, operational
+      environment, and safety requirements of each assignment.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ Mantra -->
+<section class="mantra">
+  <img src="assets/images/sections/mantra.webp" alt="" loading="lazy" />
+  <div class="wrapper mantra__inner" appReveal>
+    <p class="eyebrow eyebrow--light">Our belief</p>
+    <p class="mantra__text">Successful industrial operations begin with the <em>right people</em>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ Why Turbineer -->
+<section id="why-turbineer" class="section section--tint">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="Why Turbineer?"
+      title="We don’t just fill positions — we deploy expertise."
+      intro="At Turbineer Industrial Services, we recognise that technical manpower is more than a resource. It is a critical component of operational success. We focus on providing professionals whose experience, qualifications, and technical capabilities align with the specific requirements of each project."
+    />
+
+    <ul class="cards-3">
+      @for (r of reasons; track r.title; let i = $index) {
+        <li class="info-card" [appReveal]="(i % 3) * 100">
+          <span class="info-card__icon"><app-icon [name]="r.icon" [size]="34" [strokeWidth]="1.6" /></span>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ Commitment -->
+<section id="commitment" class="section">
+  <div class="wrapper">
+    <figure class="chairman" appReveal>
+      <img src="assets/images/sections/commitment.webp" alt="Engineers in hard hats meeting on an industrial site" loading="lazy" />
+      <blockquote>
+        <p class="eyebrow">Our commitment — expertise you can depend on.</p>
+        <p>
+          “At Turbineer Industrial Services, we are committed to supporting the people and equipment that keep
+          essential industries operating. Our specialist approach, technical focus, and commitment to professional
+          standards enable us to support clients facing complex engineering and manpower challenges.”
+        </p>
+        <figcaption>
+          <strong>{{ company.legalName }}</strong>
+          <span>{{ company.tagline }}</span>
+        </figcaption>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<app-quote-cta ctaLabel="Explore industries" ctaRoute="/industries">
+  We believe that successful industrial operations begin with <strong>the right people</strong> — delivering
+  <strong>the right expertise</strong>, at the right time.
+</app-quote-cta>

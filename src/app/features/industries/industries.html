@@ -1,0 +1,136 @@
+<app-page-banner
+  title="Industries"
+  subtitle="Built for the world’s most demanding sectors."
+  [image]="banner"
+  [stats]="[
+    { value: '01', label: 'Power generation' },
+    { value: '02', label: 'Petrochemical plants' },
+    { value: '03', label: 'Oil & gas refineries' }
+  ]"
+/>
+
+<!-- ============================================================ Intro + overview -->
+<section class="section">
+  <div class="wrapper">
+    <div class="intro">
+      <h2 class="intro__statement" appReveal>
+        We understand that every industry has unique operational challenges. Our manpower solutions are designed to
+        meet the technical and operational requirements of critical industrial environments.
+      </h2>
+      <p class="intro__body" appReveal="150">
+        Turbineer Industrial Services deploys rotating equipment specialists across the global power generation,
+        petrochemical, and oil &amp; gas industries — supporting installation, commissioning, maintenance, inspection,
+        troubleshooting, and major overhauls.
+      </p>
+    </div>
+
+    <ol class="model">
+      @for (industry of industries; track industry.id; let i = $index) {
+        <li class="model__step" [appReveal]="i * 120">
+          <span class="model__num">0{{ i + 1 }}</span>
+          <h3>{{ industry.name }}</h3>
+          <p>{{ industry.focus }}</p>
+          <a class="arrow-link model__link" routerLink="/industries" [fragment]="industry.id">
+            View industry
+            <span class="arrow-link__box"><app-icon name="arrow-right" [size]="18" /></span>
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ Industry sections -->
+@for (industry of industries; track industry.id; let odd = $odd; let i = $index) {
+  <section [id]="industry.id" class="section" [class.section--tint]="odd">
+    <div class="wrapper split" [class.split--reverse]="odd">
+      <div class="split__media" appReveal [attr.data-reveal]="odd ? 'right' : 'left'">
+        <img [src]="industry.image.src" [alt]="industry.image.alt" loading="lazy" />
+        <div class="split__badge">
+          <strong>0{{ i + 1 }}</strong>
+          <span>{{ industry.short }}</span>
+        </div>
+      </div>
+      <div class="split__body" appReveal="150">
+        <p class="eyebrow">{{ industry.name }}</p>
+        <h2 class="display-heading">{{ industry.focus }}</h2>
+        @for (para of industry.body; track $index) {
+          <p>{{ para }}</p>
+        }
+        <p class="split__label">Core support areas</p>
+        <ul class="checklist">
+          @for (area of industry.supportAreas; track area) {
+            <li><app-icon name="check" [size]="16" /> {{ area }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrapper">
+      <ul class="cards-3">
+        <li class="info-card" appReveal>
+          <span class="info-card__icon"><app-icon name="cog" [size]="32" [strokeWidth]="1.6" /></span>
+          <h3>Relevant equipment</h3>
+          <ul>
+            @for (item of industry.equipment; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </li>
+        <li class="info-card" appReveal="100">
+          <span class="info-card__icon"><app-icon name="wrench" [size]="32" [strokeWidth]="1.6" /></span>
+          <h3>Technical capabilities</h3>
+          <ul>
+            @for (item of industry.capabilities; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </li>
+        <li class="info-card" appReveal="200">
+          <span class="info-card__icon"><app-icon name="users" [size]="32" [strokeWidth]="1.6" /></span>
+          <h3>Manpower support</h3>
+          <ul>
+            @for (item of industry.specialists; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+}
+
+<!-- ============================================================ Specialist manpower -->
+<section id="manpower" class="section section--plum field">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="For our clients"
+      title="Hire rotating equipment specialists."
+      intro="Need experienced technical professionals for an upcoming project, shutdown, turnaround, or maintenance programme? We work to understand your operational requirements and identify the right specialists for your project."
+      theme="light"
+    />
+
+    <div class="field__gallery">
+      @for (s of manpower; track s.title; let i = $index) {
+        <figure class="field__item" [appReveal]="i * 80">
+          <img [src]="s.image" [alt]="s.alt" loading="lazy" />
+          <figcaption>{{ s.title }}</figcaption>
+        </figure>
+      }
+    </div>
+
+    <ul class="field__diff">
+      @for (r of reasons; track r.title; let i = $index) {
+        <li [appReveal]="i * 90">
+          <app-icon [name]="r.icon" [size]="40" [strokeWidth]="1.6" />
+          <span>{{ r.title }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-quote-cta ctaLabel="Submit a staffing request" ctaRoute="/contact" ctaFragment="inquiry">
+  Share your <strong>project requirements</strong> and our team will work towards identifying suitable
+  <strong>technical resources</strong>.
+</app-quote-cta>

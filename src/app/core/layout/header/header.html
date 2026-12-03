@@ -1,0 +1,147 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="header">
+  <div class="header__bar">
+    <a class="header__brand" routerLink="/" aria-label="Turbineer Industrial Services — home">
+      <img
+        src="assets/images/brand/turbineer-logo-reversed.webp"
+        alt="Turbineer Industrial Services — Connecting talent with industry"
+        width="601"
+        height="220"
+      />
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        @for (item of nav; track item.label; let i = $index) {
+          <li
+            #navItem
+            class="nav__item"
+            [class.is-open]="activeMega() === i"
+            (mouseenter)="openMega(i)"
+            (mouseleave)="scheduleClose()"
+            (focusin)="openMega(i)"
+            (focusout)="onFocusOut($event, navItem)"
+          >
+            <a
+              class="nav__link"
+              [routerLink]="item.route"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: !!item.exact }"
+              [attr.aria-haspopup]="item.children ? 'true' : null"
+              [attr.aria-expanded]="item.children ? activeMega() === i : null"
+            >
+              {{ item.label }}
+              @if (item.children) {
+                <app-icon name="chevron-down" [size]="14" />
+              }
+            </a>
+
+            @if (item.children) {
+              <div class="mega" [class.is-open]="activeMega() === i">
+                <div class="wrapper mega__inner">
+                  <div class="mega__intro">
+                    <p class="eyebrow eyebrow--light">{{ item.label }}</p>
+                    <a class="mega__overview" [routerLink]="item.route">
+                      Overview
+                      <app-icon name="arrow-right" [size]="18" />
+                    </a>
+                  </div>
+
+                  <ul class="mega__links">
+                    @for (link of item.children; track link.label) {
+                      <li>
+                        <a class="mega__link" [routerLink]="link.route" [fragment]="link.fragment">
+                          <span class="mega__link-icon"><app-icon name="arrow-right" [size]="16" /></span>
+                          <span>
+                            <strong>{{ link.label }}</strong>
+                            <small>{{ link.description }}</small>
+                          </span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+
+                  @if (item.feature; as feature) {
+                    <a class="mega__feature" [routerLink]="feature.route">
+                      <img [src]="feature.image" alt="" loading="lazy" />
+                      <span class="mega__feature-body">
+                        <strong>{{ feature.title }}</strong>
+                        <small>{{ feature.text }}</small>
+                        <span class="mega__feature-cta">
+                          {{ feature.cta }}
+                          <app-icon name="arrow-right" [size]="16" />
+                        </span>
+                      </span>
+                    </a>
+                  }
+                </div>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--primary header__cta" routerLink="/contact" fragment="inquiry">Submit enquiry</a>
+      <button
+        type="button"
+        class="header__toggle"
+        (click)="toggleMobile()"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="mobileOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <app-icon [name]="mobileOpen() ? 'close' : 'menu'" [size]="22" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile / tablet navigation -->
+  <div id="mobile-menu" class="drawer" [class.is-open]="mobileOpen()" [attr.inert]="mobileOpen() ? null : ''">
+    <nav class="drawer__nav" aria-label="Mobile">
+      <ul>
+        @for (item of nav; track item.label; let i = $index) {
+          <li class="drawer__item" [class.is-expanded]="mobileExpanded() === i">
+            @if (item.children) {
+              <button
+                type="button"
+                class="drawer__link"
+                (click)="toggleMobileSection(i)"
+                [attr.aria-expanded]="mobileExpanded() === i"
+              >
+                {{ item.label }}
+                <app-icon name="chevron-down" [size]="18" />
+              </button>
+              <div class="drawer__sub">
+                <ul>
+                  <li>
+                    <a [routerLink]="item.route">Overview</a>
+                  </li>
+                  @for (link of item.children; track link.label) {
+                    <li>
+                      <a [routerLink]="link.route" [fragment]="link.fragment">{{ link.label }}</a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            } @else {
+              <a class="drawer__link" [routerLink]="item.route">
+                {{ item.label }}
+                <app-icon name="arrow-right" [size]="18" />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--block" routerLink="/contact" fragment="inquiry">
+      Submit enquiry
+      <app-icon name="arrow-right" [size]="18" />
+    </a>
+  </div>
+</header>
+
+<div class="backdrop" [class.is-visible]="activeMega() !== null" aria-hidden="true"></div>

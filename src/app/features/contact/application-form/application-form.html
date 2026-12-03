@@ -1,0 +1,222 @@
+@if (status() === 'success') {
+  <div class="success" role="status" aria-live="polite">
+    <span class="success__icon"><app-icon name="check" [size]="28" [strokeWidth]="2.5" /></span>
+    <h3>Thank you{{ submittedName() ? ', ' + submittedName() : '' }} — your application has been sent.</h3>
+    <p>Our team has received your details and CV and will contact you about relevant opportunities.</p>
+    <button type="button" class="btn btn--dark" (click)="startAnother()">Submit another application</button>
+  </div>
+} @else {
+  <form class="form application" [formGroup]="form" (ngSubmit)="submit()" novalidate [attr.aria-busy]="status() === 'submitting'">
+    <!-- Honeypot: visually hidden and skipped by keyboard / screen readers. -->
+    <div class="hp" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <!-- ------------------------------------------------ Personal information -->
+    <fieldset class="form__full form__group">
+      <legend class="form__legend"><span>01</span> Personal information</legend>
+
+      <div class="form__grid">
+        <div class="field">
+          <label class="field__label" for="app-fullName">Full name <span class="req">*</span></label>
+          <input id="app-fullName" class="control" formControlName="fullName" autocomplete="name" [class.is-invalid]="invalid('fullName')" />
+          @if (invalid('fullName')) {
+            <span class="field__error">Please enter your full name.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-email">Email address <span class="req">*</span></label>
+          <input id="app-email" type="email" class="control" formControlName="email" autocomplete="email" [class.is-invalid]="invalid('email')" />
+          @if (invalid('email')) {
+            <span class="field__error">Please enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-phone">Phone number <span class="req">*</span></label>
+          <input id="app-phone" type="tel" class="control" formControlName="phone" autocomplete="tel" placeholder="+91 …" [class.is-invalid]="invalid('phone')" />
+          @if (invalid('phone')) {
+            <span class="field__error">Please enter a valid phone number.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-location">Current location <span class="req">*</span></label>
+          <input id="app-location" class="control" formControlName="location" autocomplete="address-level2" placeholder="City, country" [class.is-invalid]="invalid('location')" />
+          @if (invalid('location')) {
+            <span class="field__error">Please enter your current location.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-experience">Years of experience <span class="req">*</span></label>
+          <input id="app-experience" type="number" inputmode="decimal" min="0" max="60" step="0.5" class="control" formControlName="experience" [class.is-invalid]="invalid('experience')" />
+          @if (invalid('experience')) {
+            <span class="field__error">Please enter your years of experience (0–60).</span>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ------------------------------------------------ Professional information -->
+    <fieldset class="form__full form__group">
+      <legend class="form__legend"><span>02</span> Professional information</legend>
+
+      <div class="form__grid">
+        <div class="field">
+          <label class="field__label" for="app-specialization">Technical specialization <span class="req">*</span></label>
+          <select id="app-specialization" class="control" formControlName="specialization" [class.is-invalid]="invalid('specialization')">
+            <option value="" disabled>Select your specialization</option>
+            @for (s of specializations; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+          @if (invalid('specialization')) {
+            <span class="field__error">Please select your specialization.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-position">Current job position</label>
+          <input id="app-position" class="control" formControlName="currentPosition" autocomplete="organization-title" placeholder="e.g. Senior Gas Turbine Engineer" />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-industry">Preferred industry</label>
+          <select id="app-industry" class="control" formControlName="preferredIndustry">
+            <option value="">No preference</option>
+            @for (i of industries; track i) {
+              <option [value]="i">{{ i }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="app-availability">Availability <span class="req">*</span></label>
+          <select id="app-availability" class="control" formControlName="availability" [class.is-invalid]="invalid('availability')">
+            <option value="" disabled>Select your availability</option>
+            @for (a of availability; track a) {
+              <option [value]="a">{{ a }}</option>
+            }
+          </select>
+          @if (invalid('availability')) {
+            <span class="field__error">Please select your availability.</span>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ------------------------------------------------ CV upload -->
+    <fieldset class="form__full form__group">
+      <legend class="form__legend"><span>03</span> Resume / CV <span class="req">*</span></legend>
+
+      <input
+        #cvInput
+        id="app-cv"
+        class="upload__input"
+        type="file"
+        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        (change)="onFileInput(cvInput)"
+        [disabled]="status() === 'submitting'"
+        aria-describedby="app-cv-hint"
+      />
+
+      @if (file(); as cv) {
+        <div class="upload upload--selected">
+          <span class="upload__icon"><app-icon name="file" [size]="24" [strokeWidth]="1.8" /></span>
+          <div class="upload__meta">
+            <strong class="upload__name">{{ cv.name }}</strong>
+            <span>{{ formatSize(cv.size) }} · ready to send</span>
+          </div>
+          <div class="upload__actions">
+            <button type="button" class="upload__btn" (click)="cvInput.click()" [disabled]="status() === 'submitting'">Replace</button>
+            <button type="button" class="upload__btn upload__btn--remove" (click)="removeFile()" [disabled]="status() === 'submitting'" aria-label="Remove selected CV">
+              <app-icon name="close" [size]="16" /> Remove
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div
+          class="upload"
+          [class.is-dragging]="dragging()"
+          [class.is-invalid]="cvInvalid()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="dragging.set(false)"
+          (drop)="onDrop($event)"
+        >
+          <span class="upload__icon"><app-icon name="arrow-up-right" [size]="22" /></span>
+          <div class="upload__meta">
+            <strong>Drag &amp; drop your CV here</strong>
+            <span>or</span>
+          </div>
+          <button type="button" class="btn btn--dark upload__choose" (click)="cvInput.click()">Choose file</button>
+        </div>
+      }
+      <p class="upload__hint" id="app-cv-hint">PDF, DOC or DOCX · maximum 5 MB</p>
+      @if (fileError()) {
+        <span class="field__error" role="alert">{{ fileError() }}</span>
+      } @else if (cvInvalid()) {
+        <span class="field__error">Please attach your CV.</span>
+      }
+    </fieldset>
+
+    <!-- ------------------------------------------------ Message -->
+    <div class="field form__full">
+      <label class="field__label" for="app-message">Additional information / message</label>
+      <textarea
+        id="app-message"
+        class="control"
+        formControlName="message"
+        placeholder="Certifications, OEM experience, notable projects, notice period…"
+        [class.is-invalid]="invalid('message')"
+      ></textarea>
+      @if (invalid('message')) {
+        <span class="field__error">Please keep your message under 2,000 characters.</span>
+      }
+    </div>
+
+    <div class="form__full">
+      <label class="checkbox">
+        <input type="checkbox" formControlName="consent" />
+        <span>
+          I agree that Turbineer Industrial Services may use my details and CV to contact me about relevant opportunities.
+          <span class="req">*</span>
+        </span>
+      </label>
+      @if (invalid('consent')) {
+        <span class="field__error">Please confirm your consent to continue.</span>
+      }
+    </div>
+
+    @if (status() === 'error') {
+      <div class="form__full alert" role="alert">
+        <strong>Your application was not sent.</strong>
+        <span>{{ errorMessage() }}</span>
+        <span>
+          You can also email your CV to <a [href]="'mailto:' + office.email">{{ office.email }}</a>.
+        </span>
+      </div>
+    }
+
+    <div class="form__full form__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="status() === 'submitting'">
+        @if (status() === 'submitting') {
+          <span class="spinner" aria-hidden="true"></span>
+          Sending…{{ progress() > 0 && progress() < 100 ? ' ' + progress() + '%' : '' }}
+        } @else {
+          Submit application
+          <app-icon name="arrow-right" [size]="18" />
+        }
+      </button>
+      <span class="form__note" aria-live="polite">
+        @if (status() === 'submitting') {
+          {{ progress() < 100 ? 'Uploading your CV…' : 'Sending your application…' }}
+        } @else {
+          <span class="req">*</span> Required fields
+        }
+      </span>
+    </div>
+  </form>
+}

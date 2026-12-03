@@ -1,0 +1,214 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+// Honeypot field: off-screen, never visible.
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 1.5rem;
+  border: 0;
+  border-bottom: 1px solid $border;
+}
+
+.form__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  font-family: $font-display;
+  font-size: 1.2rem;
+  color: $plum;
+
+  > span:first-child {
+    font-family: $font-display-bold;
+    font-size: 0.85rem;
+    color: $purple-300;
+  }
+
+  .req {
+    color: $purple;
+  }
+}
+
+.form__grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ------------------------------------------------------------------ CV upload
+.upload__input {
+  @include visually-hidden;
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px dashed $purple-300;
+  border-radius: $radius;
+  background: $white;
+  transition:
+    border-color $duration-fast ease,
+    background-color $duration-fast ease;
+
+  &.is-dragging {
+    border-color: $purple;
+    background: $lavender;
+  }
+
+  &.is-invalid {
+    border-color: #c0392b;
+  }
+
+  &--selected {
+    border-style: solid;
+    border-color: $purple;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: $radius;
+    background: $lavender;
+    color: $purple;
+
+    .upload--selected & {
+      background: $lime;
+      color: $plum;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      color: $plum;
+      font-size: 0.95rem;
+    }
+
+    span {
+      font-size: 0.8125rem;
+      color: $text-muted;
+    }
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border: 1px solid $grey-300;
+    border-radius: $radius;
+    background: $white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $plum;
+    transition: all $duration-fast ease;
+
+    &:hover:not(:disabled) {
+      border-color: $purple;
+      color: $purple;
+    }
+
+    &--remove:hover:not(:disabled) {
+      border-color: #c0392b;
+      color: #c0392b;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__choose {
+    min-height: 44px;
+  }
+
+  &__hint {
+    margin: 0.6rem 0 0;
+    font-size: 0.8125rem;
+    color: $text-muted;
+  }
+}
+
+// ------------------------------------------------------------------ Status
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #c0392b;
+  border-radius: 0 $radius $radius 0;
+  background: rgba(#c0392b, 0.06);
+  font-size: 0.9rem;
+  color: $ink;
+
+  strong {
+    color: #a93226;
+  }
+
+  a {
+    color: $purple;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.btn:disabled {
+  opacity: 0.85;
+  cursor: progress;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba($plum, 0.25);
+  border-top-color: $plum;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

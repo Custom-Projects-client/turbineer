@@ -1,0 +1,7 @@
+// Global stylesheet — design system entry point.
+// Component-specific styles live beside each component (SCSS, emulated encapsulation).
+@use 'base';
+@use 'buttons';
+@use 'animations';
+@use 'forms';
+@use 'patterns';

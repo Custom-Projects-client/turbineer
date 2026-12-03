@@ -1,0 +1,270 @@
+<app-page-banner title="Contact us" subtitle="Connect with our team." [image]="banner" />
+
+<!-- ============================================================ Intro + channels -->
+<section class="section">
+  <div class="wrapper">
+    <div class="intro">
+      <h2 class="intro__statement" appReveal>
+        For project enquiries, manpower requirements, and engineering career opportunities, please contact our team.
+      </h2>
+      <div class="intro__body" appReveal="150">
+        <p><strong>{{ company.legalName }}</strong></p>
+        <p>{{ company.positioning }} — {{ company.tagline }}.</p>
+      </div>
+    </div>
+
+    <ul class="channels">
+      @for (c of channels; track c.title; let i = $index) {
+        <li class="channel" [appReveal]="i * 100">
+          <span class="channel__icon"><app-icon [name]="c.icon" [size]="22" /></span>
+          <h3>{{ c.title }}</h3>
+          @if (c.href) {
+            <a [href]="c.href">{{ c.label }}</a>
+          } @else {
+            <address class="channel__text">{{ c.label }}</address>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ Enquiry types -->
+<section id="enquiries" class="section section--tint">
+  <div class="wrapper">
+    <app-section-heading eyebrow="How can we help?" title="Choose your enquiry." />
+
+    <ul class="offices">
+      <li class="office office--hq" appReveal>
+        <p class="office__country">{{ office.name }}</p>
+        <h3>Uthamapalayam</h3>
+        <p class="office__name">{{ office.address }}</p>
+        <div class="office__links">
+          <a [href]="'tel:' + tel"><app-icon name="phone" [size]="16" /> {{ office.phone }}</a>
+          <a [href]="'mailto:' + office.email"><app-icon name="mail" [size]="16" /> {{ office.email }}</a>
+        </div>
+      </li>
+      @for (e of enquiryCards; track e.key; let i = $index) {
+        <li class="office" [appReveal]="((i + 1) % 3) * 80">
+          <p class="office__country">{{ e.label }}</p>
+          <h3>{{ e.title }}</h3>
+          <p class="office__name">{{ e.text }}</p>
+          <div class="office__links">
+            <a routerLink="/contact" [queryParams]="e.fragment === 'inquiry' ? { enquiry: e.key } : null" [fragment]="e.fragment">
+              <app-icon name="arrow-right" [size]="16" /> {{ e.cta }}
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ For clients -->
+<section id="clients" class="section">
+  <div class="wrapper split">
+    <div class="split__media" appReveal data-reveal="left">
+      <img src="assets/images/sections/contact-clients.webp" alt="Engineers in high-visibility vests reviewing plans on site" loading="lazy" />
+    </div>
+    <div class="split__body" appReveal="150">
+      <p class="eyebrow">For our clients</p>
+      <h2 class="display-heading">Hire rotating equipment specialists.</h2>
+      <p>
+        Need experienced technical professionals for an upcoming project, shutdown, turnaround, or maintenance
+        programme? Turbineer Industrial Services can support your manpower requirements across critical rotating
+        equipment disciplines. We work to understand your operational requirements and identify the right specialists
+        for your project.
+      </p>
+      <p class="split__label">Our manpower solutions cover</p>
+      <ul class="checklist">
+        @for (s of solutions; track s) {
+          <li><app-icon name="check" [size]="16" /> {{ s }}</li>
+        }
+      </ul>
+      <a class="btn btn--primary split__cta" routerLink="/contact" [queryParams]="{ enquiry: 'manpower' }" fragment="inquiry">
+        Submit a staffing request
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Enquiry form -->
+<section id="inquiry" class="section section--grey">
+  <div class="wrapper inquiry">
+    <div class="inquiry__aside" appReveal>
+      <p class="eyebrow">Enquiry form</p>
+      <h2 class="display-heading">Tell us what you need.</h2>
+      <p>
+        Share your project requirements and our team will work towards identifying suitable technical resources.
+        Engineers and technical professionals can <a routerLink="/contact" fragment="apply">submit their CV here</a>.
+      </p>
+      <p>
+        Prefer email? Write to <a [href]="'mailto:' + office.email">{{ office.email }}</a> or call
+        <a [href]="'tel:' + tel">{{ office.phone }}</a>.
+      </p>
+      <ul class="checklist inquiry__points">
+        <li><app-icon name="check" [size]="16" /> Project enquiries &amp; staffing requests</li>
+        <li><app-icon name="check" [size]="16" /> Shutdown &amp; turnaround support</li>
+        <li><app-icon name="check" [size]="16" /> Manpower for maintenance programmes</li>
+      </ul>
+    </div>
+
+    <div class="inquiry__panel" appReveal="150">
+      @if (submitted()) {
+        <div class="success" role="status">
+          <span class="success__icon"><app-icon name="check" [size]="28" [strokeWidth]="2.5" /></span>
+          <h3>Thank you — we’ve received your enquiry.</h3>
+          <p>A member of our team will be in touch with you.</p>
+          <button type="button" class="btn btn--dark" (click)="newInquiry()">Send another enquiry</button>
+        </div>
+      } @else {
+        <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field form__full">
+            <label class="field__label" for="enquiryType">Enquiry type <span class="req">*</span></label>
+            <select id="enquiryType" class="control" formControlName="enquiryType" [class.is-invalid]="invalid('enquiryType')">
+              <option value="" disabled>Select an enquiry type</option>
+              @for (t of enquiryTypes; track t.key) {
+                <option [value]="t.key">{{ t.label }}</option>
+              }
+            </select>
+            @if (invalid('enquiryType')) {
+              <span class="field__error">Please select an enquiry type.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="firstName">First name <span class="req">*</span></label>
+            <input id="firstName" class="control" formControlName="firstName" autocomplete="given-name" [class.is-invalid]="invalid('firstName')" />
+            @if (invalid('firstName')) {
+              <span class="field__error">Please enter your first name.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="lastName">Last name <span class="req">*</span></label>
+            <input id="lastName" class="control" formControlName="lastName" autocomplete="family-name" [class.is-invalid]="invalid('lastName')" />
+            @if (invalid('lastName')) {
+              <span class="field__error">Please enter your last name.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="email">Email <span class="req">*</span></label>
+            <input id="email" type="email" class="control" formControlName="email" autocomplete="email" [class.is-invalid]="invalid('email')" />
+            @if (invalid('email')) {
+              <span class="field__error">Please enter a valid email address.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="phone">Phone number</label>
+            <input id="phone" type="tel" class="control" formControlName="phone" autocomplete="tel" [class.is-invalid]="invalid('phone')" />
+            @if (invalid('phone')) {
+              <span class="field__error">Please enter a valid phone number.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="company">Company</label>
+            <input id="company" class="control" formControlName="company" autocomplete="organization" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="location">Project location</label>
+            <input id="location" class="control" formControlName="location" />
+          </div>
+
+          <div class="field form__full">
+            <label class="field__label" for="message">
+              Project scope &amp; requirements
+              <span class="req">*</span>
+            </label>
+            <textarea id="message" class="control" formControlName="message" [class.is-invalid]="invalid('message')"></textarea>
+            @if (invalid('message')) {
+              <span class="field__error">Please tell us a little more (at least 10 characters).</span>
+            }
+          </div>
+
+          <div class="form__full">
+            <label class="checkbox">
+              <input type="checkbox" formControlName="consent" />
+              <span>
+                I agree that Turbineer Industrial Services may contact me about this enquiry.
+                <span class="req">*</span>
+              </span>
+            </label>
+            @if (invalid('consent')) {
+              <span class="field__error">Please confirm your consent to continue.</span>
+            }
+          </div>
+
+          <div class="form__full form__actions">
+            <button type="submit" class="btn btn--primary">
+              Submit enquiry
+              <app-icon name="arrow-right" [size]="18" />
+            </button>
+            <span class="form__note"><span class="req">*</span> Required fields</span>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ For engineers -->
+<section id="engineers" class="section section--tint">
+  <div class="wrapper split split--reverse">
+    <div class="split__media" appReveal data-reveal="right">
+      <img src="assets/images/sections/contact-engineers.webp" alt="Technician working on gas turbine piping" loading="lazy" />
+    </div>
+    <div class="split__body" appReveal="150">
+      <p class="eyebrow">For engineers &amp; technical professionals</p>
+      <h2 class="display-heading">Join our global engineering network.</h2>
+      <p>
+        Are you an experienced rotating equipment professional looking for international career opportunities?
+        Turbineer Industrial Services welcomes qualified engineers, technicians, and specialists who want to become part
+        of our growing technical network. We aim to connect experienced professionals with opportunities across power
+        generation, petrochemical, and oil &amp; gas industries.
+      </p>
+      <p class="split__label">We welcome professionals specialising in</p>
+      <ul class="checklist">
+        @for (s of specialisations; track s) {
+          <li><app-icon name="check" [size]="16" /> {{ s }}</li>
+        }
+      </ul>
+      <a class="btn btn--primary split__cta" routerLink="/contact" fragment="apply">
+        Submit your CV
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Candidate application -->
+<section id="apply" class="section">
+  <div class="wrapper inquiry">
+    <div class="inquiry__aside" appReveal>
+      <p class="eyebrow">Submit your CV</p>
+      <h2 class="display-heading">Apply to join our technical network.</h2>
+      <p>
+        Register your technical experience, qualifications, certifications, and availability to be considered for
+        relevant global opportunities across power generation, petrochemical, and oil &amp; gas industries.
+      </p>
+      <ul class="checklist inquiry__points">
+        <li><app-icon name="check" [size]="16" /> Upload your CV as PDF, DOC or DOCX (max 5 MB)</li>
+        <li><app-icon name="check" [size]="16" /> Sent directly to our recruitment team</li>
+        <li><app-icon name="check" [size]="16" /> Your CV is not stored on this website</li>
+      </ul>
+    </div>
+
+    <div class="inquiry__panel" appReveal="150">
+      <app-application-form />
+    </div>
+  </div>
+</section>
+
+<app-quote-cta>
+  We believe that successful industrial operations begin with <strong>the right people</strong>.
+  <strong>Expertise you can depend on.</strong>
+</app-quote-cta>

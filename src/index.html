@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Turbineer Industrial Services | Precision Manpower for Critical Rotating Equipment</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turbineer Industrial Services Private Limited — global rotating equipment specialists providing precision technical manpower for gas and steam turbines, centrifugal compressors, pumps and mechanical seals across power generation, petrochemical and oil &amp; gas industries."
+    />
+    <meta name="theme-color" content="#2e2235" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/images/brand/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/AcwaHeadline-Light.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="assets/images/brand/turbineer-logo-reversed.webp" as="image" type="image/webp" />
+    <style>
+      /* Logo page loader: shown instantly, before the app loads; removed by App once the first page is ready. */
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        background: #2e2235;
+        transition: opacity 3.5s ease, visibility 0.5s ease;
+      }
+      #app-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loader__inner {
+        display: grid;
+        justify-items: center;
+        gap: 28px;
+      }
+      .loader__logo {
+        position: relative;
+        width: min(280px, 64vw);
+        aspect-ratio: 601 / 220;
+        animation: loader-in 2.7s ease-out both;
+      }
+      .loader__logo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      /* A light sweep that passes over the logo shape only. */
+      .loader__logo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) no-repeat;
+        background-size: 250% 100%;
+        -webkit-mask: url('assets/images/brand/turbineer-logo-reversed.webp') center / contain no-repeat;
+        mask: url('assets/images/brand/turbineer-logo-reversed.webp') center / contain no-repeat;
+        animation: loader-shine 1.8s ease-in-out 0.4s infinite;
+      }
+      .loader__bar {
+        position: relative;
+        width: min(180px, 44vw);
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .loader__bar::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #9271db, #d4fc88);
+        animation: loader-bar 1.2s ease-in-out infinite;
+      }
+      @keyframes loader-in {
+        from { opacity: 0; transform: translateY(8px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes loader-shine {
+        from { background-position: 150% 0; }
+        to { background-position: -50% 0; }
+      }
+      @keyframes loader-bar {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader__logo, .loader__logo::after, .loader__bar::before { animation: none; }
+        .loader__bar::before { width: 100%; opacity: 0.6; }
+      }
+    </style>
+    <noscript><style>#app-loader { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="app-loader" role="status" aria-label="Loading Turbineer Industrial Services">
+      <div class="loader__inner">
+        <div class="loader__logo">
+          <img src="assets/images/brand/turbineer-logo-reversed.webp" width="601" height="220" alt="" />
+        </div>
+        <div class="loader__bar"></div>
+      </div>
+    </div>
+    <app-root></app-root>
+  </body>
+</html>

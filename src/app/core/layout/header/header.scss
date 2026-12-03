@@ -1,0 +1,468 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+$nav-bp: xl;
+
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  display: block;
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+
+  // Reference: transparent over hero → rgba(plum, .84) + blur once scrolled.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba($plum, 0.88);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity $duration $ease-out;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 160px;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba($plum-900, 0.55), rgba($plum-900, 0));
+    transition: opacity $duration $ease-out;
+  }
+}
+
+:host(.is-solid) .header {
+  &::before {
+    opacity: 1;
+  }
+  &::after {
+    opacity: 0;
+  }
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: $header-height;
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+  transition: height $duration $ease-out;
+
+  :host(.is-compact) & {
+    height: $header-height-compact;
+  }
+}
+
+// Reversed (light) version of the logo, on a transparent background, for the dark header.
+.header__brand {
+  flex-shrink: 0;
+  display: block;
+
+  img {
+    display: block;
+    width: auto;
+    height: 62px;
+    transition: height $duration $ease-out;
+
+    :host(.is-compact) & {
+      height: 52px;
+    }
+
+    @include down(sm) {
+      height: 48px;
+    }
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__cta {
+  display: none;
+  min-height: 44px;
+  padding-inline: 1.4rem;
+
+  @include up(sm) {
+    display: inline-flex;
+  }
+}
+
+// Reference: lime square toggler.
+.header__toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius;
+  background: $lime;
+  color: $plum;
+
+  @include up($nav-bp) {
+    display: none;
+  }
+}
+
+// ------------------------------------------------------------------ Desktop nav
+.nav {
+  display: none;
+  height: 100%;
+
+  @include up($nav-bp) {
+    display: block;
+  }
+}
+
+.nav__list {
+  display: flex;
+  height: 100%;
+  gap: clamp(0.5rem, 1.4vw, 1.75rem);
+}
+
+.nav__item {
+  display: flex;
+  align-items: stretch;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  color: $white;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+
+  // Reference: 3px lime underline on hover / active.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: calc(50% - 1.1rem);
+    height: 3px;
+    border-radius: 2px;
+    background: $lime;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $duration $ease-out;
+  }
+
+  app-icon {
+    opacity: 0.8;
+    transition: transform $duration $ease-out;
+  }
+
+  &.is-active::after,
+  .nav__item.is-open &::after {
+    transform: scaleX(1);
+  }
+
+  .nav__item.is-open & app-icon {
+    transform: rotate(180deg);
+  }
+
+  @include hover {
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Mega menu
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 2.5rem 0 3rem;
+  background: rgba($plum, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid $border-light;
+  box-shadow: 0 30px 60px rgba($plum-900, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity $duration $ease-out,
+    transform $duration $ease-out,
+    visibility 0s linear $duration;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+.mega__inner {
+  display: grid;
+  grid-template-columns: 220px 1fr 340px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.mega__intro .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.mega__overview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $font-display-light;
+  font-size: 1.9rem;
+  color: $white;
+  transition: color $duration-fast ease;
+
+  app-icon {
+    transition: transform $duration $ease-out;
+  }
+
+  @include hover {
+    color: $lime;
+
+    app-icon {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.mega__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+// Reference: .sub-menu-item — boxed arrow + title/description.
+.mega__link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: $radius;
+  color: $white;
+  transition: background-color $duration $ease-out;
+
+  strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  small {
+    display: block;
+    font-size: 0.8125rem;
+    color: rgba($white, 0.65);
+  }
+
+  @include hover {
+    background: rgba($white, 0.06);
+
+    strong {
+      color: $lime;
+    }
+
+    .mega__link-icon {
+      background: $lime;
+      border-color: $lime;
+      color: $plum;
+    }
+  }
+}
+
+.mega__link-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 2px solid #5d5669;
+  border-radius: $radius;
+  transition: all $duration $ease-out;
+}
+
+.mega__feature {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: $radius;
+  aspect-ratio: 4 / 3;
+  color: $white;
+
+  img {
+    @include cover-image;
+    transition: transform 0.8s $ease-out;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($plum-900, 0.05) 20%, rgba($plum-900, 0.9));
+  }
+
+  @include hover {
+    img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.mega__feature-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem;
+
+  strong {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 1.3rem;
+  }
+
+  small {
+    font-size: 0.8125rem;
+    color: rgba($white, 0.8);
+  }
+}
+
+.mega__feature-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $lime;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba($plum-900, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity $duration $ease-out,
+    visibility 0s linear $duration;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+// ------------------------------------------------------------------ Mobile drawer
+.drawer {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - #{$header-height});
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  overflow-y: auto;
+  background: $plum;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition:
+    opacity $duration $ease-out,
+    transform $duration $ease-out,
+    visibility 0s linear $duration;
+
+  :host(.is-compact) & {
+    top: $header-height-compact;
+    height: calc(100dvh - #{$header-height-compact});
+  }
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  @include up($nav-bp) {
+    display: none;
+  }
+}
+
+.drawer__item {
+  border-bottom: 1px solid $border-light;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.2rem 0;
+  font-family: $font-display;
+  font-size: 1.35rem;
+  color: $white;
+  text-align: left;
+
+  app-icon {
+    color: $lime;
+    transition: transform $duration $ease-out;
+  }
+
+  .is-expanded & app-icon {
+    transform: rotate(180deg);
+  }
+}
+
+.drawer__sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows $duration $ease-out;
+
+  .is-expanded & {
+    grid-template-rows: 1fr;
+  }
+
+  ul {
+    overflow: hidden;
+  }
+
+  li:last-child {
+    padding-bottom: 1rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.55rem 0 0.55rem 1rem;
+    border-left: 2px solid $border-light;
+    color: rgba($white, 0.78);
+    font-size: 1rem;
+
+    &:hover,
+    &:focus-visible {
+      color: $lime;
+      border-left-color: $lime;
+    }
+  }
+}

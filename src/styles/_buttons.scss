@@ -1,0 +1,160 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Primary button — reference: lime background, dark text, 12px radius.
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: $radius;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color $duration $ease-out,
+    background-color $duration $ease-out,
+    border-color $duration $ease-out,
+    transform $duration $ease-out,
+    box-shadow $duration $ease-out;
+
+  app-icon {
+    transition: transform $duration $ease-out;
+  }
+
+  @include hover {
+    transform: translateY(-2px);
+
+    app-icon {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &--primary {
+    background: $lime;
+    color: $plum;
+
+    @include hover {
+      background: $lime-600;
+      box-shadow: 0 10px 24px rgba($lime-600, 0.35);
+    }
+  }
+
+  &--dark {
+    background: $plum;
+    color: $white;
+
+    @include hover {
+      background: $purple;
+      box-shadow: 0 10px 24px rgba($purple, 0.35);
+    }
+  }
+
+  &--outline-light {
+    border-color: rgba($white, 0.7);
+    color: $white;
+
+    @include hover {
+      background: $white;
+      border-color: $white;
+      color: $plum;
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Text link with boxed arrow — reference ".common-cta".
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: $ink;
+  cursor: pointer;
+
+  &__box {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 2px solid $purple;
+    border-radius: $radius;
+    color: $purple;
+    transition: all $duration $ease-out;
+  }
+
+  @include hover {
+    .arrow-link__box {
+      background: $purple;
+      color: $white;
+      transform: translateX(3px);
+    }
+  }
+
+  &--light {
+    color: $white;
+
+    .arrow-link__box {
+      border-color: rgba($white, 0.9);
+      color: $white;
+    }
+
+    @include hover {
+      .arrow-link__box {
+        background: $lime;
+        border-color: $lime;
+        color: $plum;
+      }
+    }
+  }
+}
+
+// Pill / tag
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: $radius-pill;
+  background: $lavender;
+  color: $plum;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+
+  &--lime {
+    background: $lime;
+  }
+
+  &--glass {
+    background: rgba($plum, 0.55);
+    color: $white;
+    backdrop-filter: blur(6px);
+  }
+}

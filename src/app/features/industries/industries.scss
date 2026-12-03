@@ -1,0 +1,123 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ------------------------------------------------------------------ Field services
+.field__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem);
+
+  @include up(md) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.field__item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: $radius;
+
+  @include up(md) {
+    grid-column: span 2;
+
+    &:nth-child(4),
+    &:nth-child(5) {
+      grid-column: span 3;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &:last-child {
+    @include down(md) {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  img {
+    @include cover-image;
+    transition: transform 0.8s $ease-out;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($plum-900, 0) 40%, rgba($plum-900, 0.85));
+  }
+
+  @include hover {
+    img {
+      transform: scale(1.06);
+    }
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    padding: 1.25rem;
+    font-family: $font-display;
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.2rem);
+    line-height: 1.3;
+    color: $white;
+  }
+}
+
+.field__diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: $radius;
+    background: rgba($white, 0.05);
+    font-family: $font-display;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: $white;
+    transition: background-color $duration;
+
+    @include hover {
+      background: rgba($purple, 0.25);
+    }
+  }
+
+  app-icon {
+    color: $lime;
+  }
+}
+
+// ------------------------------------------------------------------ Overview tiles + industry sections
+.model__link {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+.model__step {
+  display: flex;
+  flex-direction: column;
+
+  @include hover {
+    .model__link {
+      color: $white;
+    }
+  }
+}
+
+
+.split__badge strong {
+  font-size: 1.9rem;
+}

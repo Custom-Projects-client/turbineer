@@ -1,0 +1,55 @@
+<footer class="footer">
+  <div class="wrapper">
+    <div class="footer__top">
+      <a routerLink="/" class="footer__logo" aria-label="Turbineer Industrial Services — home">
+        <img
+          src="assets/images/brand/turbineer-logo-reversed.webp"
+          alt="Turbineer Industrial Services — Connecting talent with industry"
+          width="601"
+          height="220"
+          loading="lazy"
+        />
+      </a>
+      <p class="footer__tagline">
+        Precision manpower <span>for critical</span> rotating <span>equipment.</span>
+      </p>
+    </div>
+
+    <div class="footer__middle">
+      <div class="footer__contact">
+        <a class="footer__card" routerLink="/contact">
+          <span class="footer__card-head">
+            <strong>Get in touch</strong>
+            <span class="footer__card-icon"><app-icon name="arrow-up-right" [size]="18" /></span>
+          </span>
+          <small>Project enquiries, manpower requirements and engineering career opportunities</small>
+        </a>
+        <address class="footer__address">
+          <span><app-icon name="map-pin" [size]="16" /> {{ office.address }}</span>
+          <a [href]="'tel:' + tel"><app-icon name="phone" [size]="16" /> {{ office.phone }}</a>
+          <a [href]="'mailto:' + office.email"><app-icon name="mail" [size]="16" /> {{ office.email }}</a>
+        </address>
+      </div>
+
+      <nav class="footer__links" aria-label="Footer">
+        @for (col of columns; track col.title) {
+          <div>
+            <h2 class="footer__heading">{{ col.title }}</h2>
+            <ul>
+              @for (link of col.links; track link.label) {
+                <li>
+                  <a [routerLink]="link.route" [fragment]="link.fragment">{{ link.label }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© {{ year }} {{ company.name }}. All rights reserved.</p>
+      <p class="footer__positioning">{{ company.positioning }}</p>
+    </div>
+  </div>
+</footer>

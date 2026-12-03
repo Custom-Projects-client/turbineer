@@ -1,0 +1,80 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Scroll-reveal — toggled by the `appReveal` directive.
+[appReveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity $duration-slow $ease-out,
+    transform $duration-slow $ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &[data-reveal='fade'] {
+    transform: none;
+  }
+  &[data-reveal='left'] {
+    transform: translate3d(-40px, 0, 0);
+  }
+  &[data-reveal='right'] {
+    transform: translate3d(40px, 0, 0);
+  }
+  &[data-reveal='zoom'] {
+    transform: scale(0.96);
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @include reduced-motion {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// Route change cross-fade (View Transitions API)
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: $ease-out;
+}
+
+@include reduced-motion {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

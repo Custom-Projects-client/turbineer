@@ -1,0 +1,11 @@
+# Cloudflare Pages project: static Angular build + the /api/applications Pages Function (functions/).
+name = "turbineer-web"
+pages_build_output_dir = "dist/turbineer-web/browser"
+compatibility_date = "2026-11-01"
+
+# Plain-text settings. The Resend API key is a SECRET: set it in the Cloudflare dashboard
+# (Pages → turbineer-web → Settings → Variables and Secrets) or with
+#   npx wrangler pages secret put RESEND_API_KEY
+[vars]
+APPLICATION_TO = "turbineer_001@outlook.com"
+APPLICATION_FROM = "Turbineer Careers <onboarding@resend.dev>"

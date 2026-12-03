@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing with `npx wrangler pages dev` (never commit .dev.vars).
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+APPLICATION_TO=turbineer_001@outlook.com
+APPLICATION_FROM=Turbineer Careers <onboarding@resend.dev>

@@ -1,0 +1,161 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Form controls — shared by the enquiry and application forms.
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $ink;
+
+    .req {
+      color: $purple;
+    }
+  }
+
+  &__error {
+    font-size: 0.8125rem;
+    color: #c0392b;
+  }
+}
+
+.control {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.8rem 1rem;
+  border: 1px solid $grey-300;
+  border-radius: $radius;
+  background: $white;
+  color: $ink;
+  font-size: 0.975rem;
+  transition:
+    border-color $duration-fast ease,
+    box-shadow $duration-fast ease;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:hover {
+    border-color: $purple-300;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $purple;
+    box-shadow: 0 0 0 4px rgba($purple, 0.15);
+  }
+
+  &.is-invalid {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 4px rgba(#c0392b, 0.08);
+  }
+}
+
+textarea.control {
+  min-height: 168px;
+  resize: vertical;
+}
+
+select.control {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232e2235' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: $purple;
+    cursor: pointer;
+  }
+
+  a {
+    color: $purple;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// ------------------------------------------------------------------ Form layout + confirmation (shared)
+.form {
+  display: grid;
+  gap: 1.25rem;
+
+  @include up(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__full {
+    @include up(md) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  &__note {
+    font-size: 0.8125rem;
+  }
+
+  .field__error {
+    display: block;
+    margin-top: 0.4rem;
+  }
+
+  .req {
+    color: $purple;
+  }
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem 0;
+  animation: fade-up 0.6s $ease-out both;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    background: $lime;
+    color: $plum;
+  }
+
+  h3 {
+    font-family: $font-display-light;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    color: $plum;
+  }
+
+  p {
+    margin-bottom: 2rem;
+  }
+}
