@@ -25,7 +25,7 @@ import { Breakpoint } from '../../../core/services/breakpoint';
 })
 export class HeroCarousel {
   readonly slides = input.required<HeroSlide[]>();
-  readonly interval = input(7000);
+  readonly interval = input(3000);
 
   /** Art-directed slides: only the image for the current breakpoint is requested. */
   protected readonly isMobile = inject(Breakpoint).isMobile;
@@ -37,15 +37,30 @@ export class HeroCarousel {
   protected readonly cycle = signal(0);
 
   private timer?: ReturnType<typeof setInterval>;
+  private loaderWait?: ReturnType<typeof setTimeout>;
   private pointerStartX: number | null = null;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.paused.set(true);
-      this.restart();
+      // Start the slide timer when the page loader (src/index.html) fades out, so the first
+      // slide gets its full interval on screen.
+      const start = () => {
+        const loader = document.getElementById('app-loader');
+        if (loader && !loader.classList.contains('is-done')) {
+          this.loaderWait = setTimeout(start, 100);
+          return;
+        }
+        this.cycle.update((c) => c + 1); // restart the progress bar in sync with the timer
+        this.restart();
+      };
+      start();
     });
-    destroyRef.onDestroy(() => clearInterval(this.timer));
+    destroyRef.onDestroy(() => {
+      clearInterval(this.timer);
+      clearTimeout(this.loaderWait);
+    });
   }
 
   protected goTo(index: number): void {
