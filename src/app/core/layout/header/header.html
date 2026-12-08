@@ -4,7 +4,7 @@
   <div class="header__bar">
     <a class="header__brand" routerLink="/" aria-label="Turbineer Industrial Services — home">
       <img
-        src="assets/images/brand/turbineer-logo-reversed.webp"
+        src="assets/images/brand/turbineer-logo.webp"
         alt="Turbineer Industrial Services — Connecting talent with industry"
         width="601"
         height="220"
@@ -42,9 +42,9 @@
               <div class="mega" [class.is-open]="activeMega() === i">
                 <div class="wrapper mega__inner">
                   <div class="mega__intro">
-                    <p class="eyebrow eyebrow--light">{{ item.label }}</p>
+                    <p class="eyebrow">{{ item.label }}</p>
                     <a class="mega__overview" [routerLink]="item.route">
-                      Overview
+                      {{ item.overviewLabel ?? 'Overview' }}
                       <app-icon name="arrow-right" [size]="18" />
                     </a>
                   </div>
@@ -85,7 +85,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--primary header__cta" routerLink="/contact" fragment="inquiry">Submit enquiry</a>
+      <a class="btn btn--primary header__cta" [routerLink]="cta.route" [fragment]="cta.fragment">{{ cta.label }}</a>
       <button
         type="button"
         class="header__toggle"
@@ -118,7 +118,7 @@
               <div class="drawer__sub">
                 <ul>
                   <li>
-                    <a [routerLink]="item.route">Overview</a>
+                    <a [routerLink]="item.route">{{ item.overviewLabel ?? 'Overview' }}</a>
                   </li>
                   @for (link of item.children; track link.label) {
                     <li>
@@ -128,7 +128,12 @@
                 </ul>
               </div>
             } @else {
-              <a class="drawer__link" [routerLink]="item.route">
+              <a
+                class="drawer__link"
+                [routerLink]="item.route"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: !!item.exact }"
+              >
                 {{ item.label }}
                 <app-icon name="arrow-right" [size]="18" />
               </a>
@@ -137,8 +142,8 @@
         }
       </ul>
     </nav>
-    <a class="btn btn--primary btn--block" routerLink="/contact" fragment="inquiry">
-      Submit enquiry
+    <a class="btn btn--primary btn--block" [routerLink]="cta.route" [fragment]="cta.fragment">
+      {{ cta.label }}
       <app-icon name="arrow-right" [size]="18" />
     </a>
   </div>

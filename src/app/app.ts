@@ -1,6 +1,7 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
-import { ViewportScroller } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { Location, ViewportScroller } from '@angular/common';
+import { Router, RouterOutlet, Scroll } from '@angular/router';
+import { Seo } from './core/services/seo';
 import { Header } from './core/layout/header/header';
 import { Footer } from './core/layout/footer/footer';
 
@@ -29,6 +30,20 @@ export class App {
   constructor() {
     // Keep fragment targets clear of the fixed header when navigating to #anchors.
     inject(ViewportScroller).setOffset([0, 88]);
+    inject(Seo).init();
+
+    // Links such as /services#pump-technicians or /contact?service=turbine scroll to (and
+    // pre-fill) the right section; once that is done the address bar is tidied to the plain
+    // page URL (/services, /contact).
+    const location = inject(Location);
+    inject(Router).events.subscribe((event) => {
+      if (!(event instanceof Scroll)) return;
+      setTimeout(() => {
+        const full = location.path(true);
+        const plain = full.split(/[?#]/)[0] || '/';
+        if (full !== plain) location.replaceState(plain);
+      });
+    });
 
     // Fade out the logo loader (src/index.html) once the first page has rendered and the
     // fonts are ready. It stays up for at least 2 seconds.

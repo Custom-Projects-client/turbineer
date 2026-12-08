@@ -27,27 +27,27 @@
     height: 52px;
     margin-bottom: 1.25rem;
     border-radius: $radius;
-    background: $lavender;
-    color: $purple;
+    background: $surface;
+    color: $accent;
   }
 
   h3 {
     margin-bottom: 0.5rem;
     font-size: 1.25rem;
-    color: $plum;
+    color: $navy;
   }
 
   &__text {
     font-style: normal;
     font-weight: 600;
     line-height: 1.5;
-    color: $plum;
+    color: $navy;
   }
 
   a {
     width: fit-content;
     font-weight: 600;
-    color: $purple;
+    color: $accent;
     word-break: break-all;
 
     &:hover {
@@ -92,14 +92,14 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: $purple;
+    color: $accent;
   }
 
   h3 {
     margin-bottom: 0.25rem;
     font-family: $font-display-light;
     font-size: 2rem;
-    color: $plum;
+    color: $navy;
   }
 
   &__name {
@@ -125,81 +125,13 @@
       word-break: break-all;
 
       app-icon {
-        color: $purple;
+        color: $accent;
       }
 
       &:hover {
-        color: $purple;
-      }
-    }
-  }
-
-  &--hq {
-    background: $plum;
-    color: rgba($white, 0.75);
-
-    @include up(lg) {
-      grid-row: span 2;
-      justify-content: flex-end;
-      background:
-        linear-gradient(180deg, rgba($plum, 0.2), rgba($plum, 0.95) 65%),
-        url('/assets/images/sections/contact-hq.webp') center / cover;
-    }
-
-    .office__country {
-      color: $lime;
-    }
-
-    h3 {
-      color: $white;
-    }
-
-    .office__links {
-      border-color: $border-light;
-
-      a {
-        color: $white;
-
-        app-icon {
-          color: $lime;
-        }
+        color: $accent;
       }
     }
   }
 }
 
-// ------------------------------------------------------------------ Inquiry
-.inquiry {
-  display: grid;
-  gap: 3rem;
-
-  @include up(lg) {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 5rem;
-  }
-
-  &__aside {
-    a {
-      color: $purple;
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-  }
-
-  &__points {
-    grid-template-columns: 1fr !important;
-  }
-
-  &__panel {
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-radius: $radius-lg;
-    background: $lavender-50;
-  }
-}
-
-// ------------------------------------------------------------------ Client / engineer splits
-
-.split__cta {
-  margin-top: 2rem;
-}

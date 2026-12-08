@@ -19,8 +19,10 @@ export interface NavItem {
   route: string;
   /** Match the route exactly when highlighting the active link (used for Home). */
   exact?: boolean;
-  /** Sub links rendered inside the mega menu. */
+  /** Sub links rendered inside the dropdown. */
   children?: NavLink[];
+  /** Label of the dropdown's overview link (defaults to "Overview"). */
+  overviewLabel?: string;
   /** Highlight card shown on the right of the mega menu. */
   feature?: {
     title: string;
@@ -48,6 +50,26 @@ export interface HeroSlide {
   text: string;
   image: ResponsiveImage;
   cta: { label: string; route: string; fragment?: string };
+  /** Optional second, outlined button. */
+  secondaryCta?: { label: string; route: string; fragment?: string };
+}
+
+/** One of the four specialist service categories (Turbineer_Final Correction.pdf §3). */
+export interface Service {
+  id: string;
+  /** Key used to pre-select the equipment type in the manpower enquiry form. */
+  key: string;
+  title: string;
+  icon: IconName;
+  /** Short card copy. */
+  summary: string;
+  /** Longer description from the company profile. */
+  description: string[];
+  image: ResponsiveImage;
+  specialisms: string[];
+  capabilities: string[];
+  roles: string[];
+  equipment: string[];
 }
 
 /** One rotating-equipment category (PDF §2). */
@@ -57,14 +79,6 @@ export interface Equipment {
   icon: IconName;
   text: string;
   capabilities?: string[];
-}
-
-/** A group of specialist roles (PDF §3). */
-export interface Discipline {
-  title: string;
-  text: string;
-  image: ResponsiveImage;
-  roles: string[];
 }
 
 /** An industry served (PDF §4). */

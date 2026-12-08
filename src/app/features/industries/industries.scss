@@ -8,34 +8,18 @@
   gap: 1rem;
   margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem);
 
-  @include up(md) {
-    grid-template-columns: repeat(6, 1fr);
+  @include up(lg) {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .field__item {
   position: relative;
+  display: block;
   margin: 0;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: $radius;
-
-  @include up(md) {
-    grid-column: span 2;
-
-    &:nth-child(4),
-    &:nth-child(5) {
-      grid-column: span 3;
-      aspect-ratio: 16 / 9;
-    }
-  }
-
-  &:last-child {
-    @include down(md) {
-      grid-column: span 2;
-      aspect-ratio: 16 / 9;
-    }
-  }
 
   img {
     @include cover-image;
@@ -46,7 +30,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba($plum-900, 0) 40%, rgba($plum-900, 0.85));
+    background: linear-gradient(180deg, rgba($navy-900, 0) 40%, rgba($navy-900, 0.85));
   }
 
   @include hover {
@@ -55,7 +39,7 @@
     }
   }
 
-  figcaption {
+  .field__caption {
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
@@ -91,12 +75,12 @@
     transition: background-color $duration;
 
     @include hover {
-      background: rgba($purple, 0.25);
+      background: rgba($accent, 0.25);
     }
   }
 
   app-icon {
-    color: $lime;
+    color: $orange;
   }
 }
 

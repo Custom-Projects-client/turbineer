@@ -1,18 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { REASONS } from '../../core/data/company.data';
+import { REASONS, SERVICES } from '../../core/data/company.data';
 import { INDUSTRIES } from '../../core/data/industries.data';
 import { PageBanner } from '../../shared/components/page-banner/page-banner';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
-import { QuoteCta } from '../../shared/components/quote-cta/quote-cta';
+import { CtaBand } from '../../shared/components/cta-band/cta-band';
 import { Icon } from '../../shared/components/icon/icon';
 import { Reveal } from '../../shared/directives/reveal';
 
-const IMG = 'assets/images/industries/';
-
 @Component({
   selector: 'app-industries',
-  imports: [RouterLink, PageBanner, SectionHeading, QuoteCta, Icon, Reveal],
+  imports: [RouterLink, PageBanner, SectionHeading, CtaBand, Icon, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './industries.html',
   styleUrl: './industries.scss',
@@ -21,23 +19,13 @@ export class Industries {
   protected readonly banner = {
     src: 'assets/images/banners/industries.webp',
     mobileSrc: 'assets/images/banners/industries-mobile.webp',
-    alt: 'Power station with cooling towers',
+    alt: 'Power station cooling towers and transmission lines',
   };
 
   protected readonly industries = INDUSTRIES;
 
-  /** PDF §7 "Our Manpower Solutions Cover". */
-  protected readonly manpower = [
-    { title: 'Gas and steam turbine specialists', image: `${IMG}manpower-turbine.webp`, alt: 'Technicians servicing a gas turbine' },
-    { title: 'Centrifugal compressor engineers', image: `${IMG}manpower-compressor.webp`, alt: 'Compressor blade stages inside an opened casing' },
-    { title: 'Pump technicians', image: `${IMG}manpower-pump.webp`, alt: 'Technician working on a pump casing' },
-    { title: 'Mechanical seal experts', image: `${IMG}manpower-seal.webp`, alt: 'Cartridge mechanical seal and seal faces' },
-    {
-      title: 'Installation, commissioning, maintenance and overhaul specialists',
-      image: `${IMG}manpower-installation.webp`,
-      alt: 'Engineers in safety gear on an industrial site',
-    },
-  ];
+  /** The four specialist service categories. */
+  protected readonly manpower = SERVICES;
 
   protected readonly reasons = REASONS.filter((r) => r.title !== 'Long-term partnerships');
 }

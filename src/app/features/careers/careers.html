@@ -1,0 +1,132 @@
+<app-page-banner title="Careers" subtitle="Join our global engineering network." [image]="banner" />
+
+<!-- ============================================================ Introduction -->
+<section class="section">
+  <div class="wrapper intro">
+    <h2 class="intro__statement" appReveal>
+      Turbineer welcomes profiles from candidates whose skills and experience align with its specialist
+      rotating-equipment manpower focus.
+    </h2>
+    <div class="intro__body" appReveal="150">
+      <p>
+        Complete the application form with your contact details, qualifications, relevant equipment experience and
+        preferred role, and upload your CV. Your application and CV are sent to the Turbineer team in one step.
+      </p>
+      <p class="disclaimer">
+        Submitting your CV does not guarantee an interview or placement. Opportunities depend on current requirements
+        and suitability.
+      </p>
+      <a class="btn btn--primary" routerLink="/careers" fragment="apply">
+        Apply Now
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Global opportunities -->
+<section id="opportunities" class="section section--tint">
+  <div class="wrapper split">
+    <div class="split__media" appReveal data-reveal="left">
+      <img src="assets/images/sections/contact-engineers.webp" alt="Technician working on gas turbine piping" loading="lazy" />
+    </div>
+    <div class="split__body" appReveal="150">
+      <p class="eyebrow">Global engineering opportunities</p>
+      <h2 class="display-heading">For engineers and technical professionals.</h2>
+      <p>
+        Are you an experienced rotating equipment professional looking for international career opportunities?
+        Turbineer Industrial Services welcomes qualified engineers, technicians, and specialists who want to become part
+        of its growing technical network, with opportunities across power generation, petrochemical, and oil &amp; gas
+        industries.
+      </p>
+      <p class="split__label">Equipment experience we welcome</p>
+      <ul class="checklist">
+        @for (s of specialisations; track s) {
+          <li><app-icon name="check" [size]="16" /> {{ s }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Preferred roles -->
+<section id="roles" class="section">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="Preferred technical roles"
+      title="Roles across four specialist categories."
+      intro="The specialist roles named in the Turbineer company profile, grouped by service category."
+    />
+
+    <ul class="role-grid">
+      @for (g of roleGroups; track g.id; let i = $index) {
+        <li class="info-card" [appReveal]="i * 80">
+          <span class="info-card__icon"><app-icon [name]="g.icon" [size]="30" [strokeWidth]="1.6" /></span>
+          <h3>{{ g.title }}</h3>
+          <ul>
+            @for (r of g.roles; track r) {
+              <li>{{ r }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ Qualifications -->
+<section id="qualifications" class="section section--navy blueprint">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="Qualifications"
+      title="What to include in your CV."
+      intro="Before deployment, Turbineer verifies relevant technical qualifications, OEM certifications, industry experience, and site-specific HSE requirements. Including these details helps the team assess your profile."
+      theme="light"
+    />
+
+    <ul class="verify">
+      @for (v of verification; track v.title; let i = $index) {
+        <li [appReveal]="i * 80">
+          <app-icon [name]="v.icon" [size]="34" [strokeWidth]="1.6" />
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ CV application -->
+<section id="apply" class="section section--grey">
+  <div class="wrapper inquiry">
+    <div class="inquiry__aside" appReveal>
+      <p class="eyebrow">Submit Your CV</p>
+      <h2 class="display-heading">Apply to join the Turbineer technical network.</h2>
+      <p>
+        Share your contact details, qualifications, relevant equipment experience and preferred role, and select your
+        CV (PDF, DOC or DOCX, maximum 5 MB).
+      </p>
+      <p class="scope-note">
+        Submitting your CV does not guarantee an interview or placement. Opportunities depend on current requirements
+        and suitability.
+      </p>
+      <p class="split__label">How your application is sent</p>
+      <ol class="cv-steps">
+        <li>Fill in the form and upload your CV.</li>
+        <li>Click <strong>Submit Application</strong> once — your CV uploads and your application is emailed to our team.</li>
+        <li>Wait for the confirmation with your application reference.</li>
+      </ol>
+      <p class="split__label">Your privacy</p>
+      <p class="privacy">
+        Your details and CV are sent over an encrypted connection to Turbineer’s Google Apps Script service, which
+        emails them to the Turbineer team. This website does not store them. They are used only to assess your profile
+        for relevant opportunities.
+        To have your details removed, email <a [href]="'mailto:' + office.email">{{ office.email }}</a>.
+      </p>
+    </div>
+
+    <div class="inquiry__panel" appReveal="150">
+      <app-application-form />
+    </div>
+  </div>
+</section>

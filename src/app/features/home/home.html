@@ -5,17 +5,18 @@
   <div class="wrapper who__grid">
     <div class="who__content" appReveal>
       <p class="eyebrow">Who we are</p>
-      <h2 class="display-heading">Global expertise. Precision manpower. Operational excellence.</h2>
+      <h2 class="display-heading">Global rotating equipment specialists.</h2>
       <p class="lead">
-        Turbineer Industrial Services Private Limited is a specialist technical manpower and engineering services
-        company focused on the global power generation, petrochemical, and oil &amp; gas industries.
+        Turbineer Industrial Services Private Limited provides precision manpower for critical rotating equipment —
+        turbines, compressors, pumps and mechanical seals.
       </p>
       <p>
-        Our commitment is simple: delivering the right expertise, at the right time, wherever critical rotating
-        equipment operations demand it.
+        Turbineer focuses on manpower requirements for customers operating in power generation, oil and gas, and
+        petrochemical environments. Share the equipment, required roles, headcount, site location and expected start
+        date so the team can understand the requirement and confirm whether it falls within its service scope.
       </p>
       <a class="btn btn--primary" routerLink="/about">
-        Learn more
+        About Turbineer
         <app-icon name="arrow-right" [size]="18" />
       </a>
     </div>
@@ -42,58 +43,43 @@
   </div>
 </section>
 
-<!-- ============================================================ Equipment expertise -->
-<section class="what">
-  <div class="what__media" appReveal data-reveal="fade">
-    <img src="assets/images/sections/what-we-do.webp" alt="Steam turbine rotor with its blade stages exposed" loading="lazy" />
-    <div class="what__mosaic" aria-hidden="true">
-      @for (o of mosaic; track $index) {
-        <span [style.--o]="o"></span>
-      }
-    </div>
-    <div class="what__cards">
-      <div class="what__card what__card--dark" appReveal="150">
-        <div class="what__card-top">
-          <span>Turbines</span>
-          <app-icon name="fan" [size]="32" [strokeWidth]="1.6" />
-        </div>
-        <strong>Gas &amp; steam <small>installation to major overhaul</small></strong>
-      </div>
-      <div class="what__card what__card--light" appReveal="300">
-        <div class="what__card-top">
-          <span>Process machinery</span>
-          <app-icon name="gauge" [size]="32" [strokeWidth]="1.6" />
-        </div>
-        <strong>Compressors &amp; pumps <small>and mechanical seals</small></strong>
-      </div>
-    </div>
-  </div>
-
-  <div class="what__content">
-    <div appReveal data-reveal="right">
-      <p class="eyebrow">Our equipment expertise</p>
-      <h2 class="display-heading">Specialists across every critical machine.</h2>
+<!-- ============================================================ Specialist services -->
+<section class="section services-overview">
+  <div class="wrapper services-overview__grid">
+    <div class="services-overview__intro" appReveal>
+      <p class="eyebrow">Specialist services</p>
+      <h2 class="display-heading">Four rotating-equipment categories. One specialist focus.</h2>
       <p class="lead">
-        We provide experienced technical professionals across a comprehensive range of rotating equipment, supporting
-        installation, commissioning, maintenance, inspection, troubleshooting, and major overhauls.
+        Turbineer’s specialist manpower covers turbines, compressors, pumps and mechanical seals.
       </p>
-
-      <ul class="tech-list">
-        @for (item of equipment; track item.id) {
-          <li>
-            <a routerLink="/about" fragment="expertise">
-              <app-icon [name]="item.icon" [size]="24" [strokeWidth]="1.8" />
-              {{ item.name }}
-            </a>
-          </li>
-        }
-      </ul>
-
-      <a class="btn btn--primary" routerLink="/about" fragment="expertise">
-        Explore our expertise
-        <app-icon name="arrow-right" [size]="18" />
-      </a>
+      <p>
+        For each enquiry, identify the equipment, required role, skills, headcount, work location and expected start
+        date — the team confirms the availability and suitability of the requested personnel.
+      </p>
+      <div class="services-overview__actions">
+        <a class="btn btn--primary" routerLink="/services">
+          Explore Specialist Services
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a class="btn btn--outline" routerLink="/contact" fragment="manpower-enquiry">Request Manpower</a>
+      </div>
     </div>
+
+    <ul class="services-overview__cards">
+      @for (s of services; track s.id; let i = $index) {
+        <li class="service-card service-card--compact" [appReveal]="i * 90">
+          <a class="service-card__media" routerLink="/services" [fragment]="s.id" tabindex="-1" aria-hidden="true">
+            <img [src]="s.image.src" alt="" loading="lazy" decoding="async" />
+            <span class="service-card__icon"><app-icon [name]="s.icon" [size]="22" [strokeWidth]="1.8" /></span>
+          </a>
+          <div class="service-card__body">
+            <span class="service-card__num">0{{ i + 1 }}</span>
+            <h3><a routerLink="/services" [fragment]="s.id">{{ s.title }}</a></h3>
+            <p>{{ s.specialisms.slice(0, 2).join(' · ') }}</p>
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
@@ -119,9 +105,9 @@
           Why Turbineer
           <app-icon name="arrow-right" [size]="18" />
         </a>
-        <a class="arrow-link arrow-link--light" routerLink="/contact" fragment="inquiry">
+        <a class="arrow-link arrow-link--light" routerLink="/contact" fragment="manpower-enquiry">
           <span class="arrow-link__box"><app-icon name="clipboard" [size]="18" /></span>
-          Submit a staffing request
+          Request Manpower
         </a>
       </div>
     </div>
@@ -133,7 +119,7 @@
   <div class="wrapper">
     <app-section-heading
       eyebrow="Industries we serve"
-      title="Built for the world’s most demanding sectors."
+      title="Power generation, oil & gas and petrochemical."
       intro="Every industry has unique operational challenges. Our manpower solutions are designed to meet the technical and operational requirements of critical industrial environments."
     >
       <a sectionAction class="arrow-link" routerLink="/industries">
@@ -142,16 +128,27 @@
       </a>
     </app-section-heading>
 
-    <div class="industry-grid">
+    <div class="sectors">
       @for (industry of industries; track industry.id; let i = $index) {
-        <app-industry-card [industry]="industry" [appReveal]="i * 120" />
+        <a class="sector" [class.sector--feature]="i === 0" routerLink="/industries" [fragment]="industry.id" [appReveal]="i * 120">
+          <img [src]="industry.image.src" [alt]="industry.image.alt" loading="lazy" decoding="async" />
+          <span class="sector__body">
+            <span class="sector__num">0{{ i + 1 }}</span>
+            <span class="sector__focus">{{ industry.focus }}</span>
+            <strong class="sector__name">{{ industry.name }}</strong>
+            @if (i === 0) {
+              <span class="sector__summary">{{ industry.summary }}</span>
+            }
+            <span class="sector__link">View industry <app-icon name="arrow-right" [size]="16" /></span>
+          </span>
+        </a>
       }
     </div>
   </div>
 </section>
 
 <!-- ============================================================ Service approach -->
-<section class="section section--plum">
+<section class="section section--navy blueprint">
   <div class="wrapper">
     <app-section-heading
       eyebrow="Our service approach"
@@ -191,15 +188,12 @@
         welcome qualified engineers, technicians, and specialists who want to become part of our growing technical
         network across power generation, petrochemical, and oil &amp; gas industries.
       </p>
-      <a class="arrow-link arrow-link--light" routerLink="/contact" fragment="apply">
-        Submit your CV
+      <a class="arrow-link arrow-link--light" routerLink="/careers" fragment="apply">
+        Submit Your CV
         <span class="arrow-link__box"><app-icon name="file" [size]="18" /></span>
       </a>
     </div>
   </div>
 </section>
 
-<app-quote-cta ctaLabel="Submit a staffing request" ctaRoute="/contact" ctaFragment="inquiry">
-  Need experienced <strong>technical professionals</strong> for an upcoming project, shutdown, turnaround, or
-  maintenance programme? We can support your <strong>manpower requirements</strong>.
-</app-quote-cta>
+<app-cta-band />

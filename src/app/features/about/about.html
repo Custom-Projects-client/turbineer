@@ -1,32 +1,51 @@
 <app-page-banner
-  title="About us"
+  title="About Us"
   subtitle="Global expertise. Precision manpower. Operational excellence."
   [image]="banner"
   [stats]="[
-    { value: '5', label: 'Equipment specialisms' },
-    { value: '3', label: 'Core industries' },
-    { value: '13', label: 'Specialist roles' }
+    { value: '4', label: 'Service categories' },
+    { value: '3', label: 'Industries' },
+    { value: roleCount, label: 'Specialist roles' }
   ]"
 />
 
-<!-- ============================================================ Who we are -->
+<!-- ============================================================ Company overview -->
 <section id="who-we-are" class="section">
   <div class="wrapper intro">
     <h2 class="intro__statement" appReveal>
-      Turbineer Industrial Services Private Limited is a specialist technical manpower and engineering services
-      company focused on the global power generation, petrochemical, and oil &amp; gas industries.
+      Turbineer Industrial Services is positioned around specialist manpower for critical rotating equipment.
     </h2>
     <div class="intro__body" appReveal="150">
       <p>
-        We deploy qualified and experienced rotating equipment specialists to support critical industrial operations
-        worldwide. From turbine installation and commissioning to compressor overhauls and mechanical seal maintenance,
-        we connect businesses with the technical expertise required to maintain operational reliability and maximise
-        equipment performance.
+        Turbineer Industrial Services Private Limited is a specialist technical manpower and engineering services company
+        focused on the global power generation, petrochemical, and oil &amp; gas industries. Its stated focus includes
+        turbine specialists, compressor specialists, pump technicians and mechanical seal experts.
       </p>
       <p>
         Our commitment is simple: delivering the right expertise, at the right time, wherever critical rotating
         equipment operations demand it.
       </p>
+    </div>
+  </div>
+
+  <div class="wrapper split">
+    <div class="split__media" appReveal data-reveal="left">
+      <img src="assets/images/about/turbine-test-bed.webp" alt="Engineers reviewing a steam turbine generator package on a factory test bed" loading="lazy" width="1071" height="714" />
+    </div>
+    <div class="split__body" appReveal="150">
+      <p class="eyebrow">Customers we support</p>
+      <h2 class="display-heading">For organisations that run critical rotating equipment.</h2>
+      <p>
+        Turbineer supports organisations operating turbines, compressors, pumps and mechanical seals in power
+        generation, oil and gas, and petrochemical environments — for upcoming projects, planned shutdowns,
+        turnarounds and maintenance programmes that need experienced technical professionals.
+      </p>
+      <p class="split__label">Customer types</p>
+      <ul class="checklist checklist--single">
+        @for (c of customers; track c) {
+          <li><app-icon name="check" [size]="16" /> {{ c }}</li>
+        }
+      </ul>
     </div>
   </div>
 
@@ -64,7 +83,7 @@
     </div>
 
     <app-section-heading
-      eyebrow="Our equipment expertise"
+      eyebrow="Equipment specialisation"
       title="Specialists across every critical machine."
       intro="We provide experienced technical professionals across a comprehensive range of rotating equipment, supporting installation, commissioning, maintenance, inspection, troubleshooting, and major overhauls."
     />
@@ -92,37 +111,52 @@
   </div>
 </section>
 
-<!-- ============================================================ Technical disciplines -->
-<section id="disciplines" class="section">
+<!-- ============================================================ Industries supported -->
+<section id="industries" class="section">
   <div class="wrapper">
     <app-section-heading
-      eyebrow="Our technical disciplines"
-      title="Rotating equipment engineering specialists."
-      intro="Our specialist network covers the essential technical disciplines required to support critical industrial machinery."
+      eyebrow="Industries supported"
+      title="Power generation, oil & gas and petrochemical."
+      intro="Every industry has unique operational challenges. The relevant manpower requirement depends on the equipment involved, the role and skills needed, site conditions and the agreed work scope."
+    >
+      <a sectionAction class="arrow-link" routerLink="/industries">
+        All industries
+        <span class="arrow-link__box"><app-icon name="arrow-right" [size]="18" /></span>
+      </a>
+    </app-section-heading>
+
+    <div class="industry-grid">
+      @for (industry of industries; track industry.id; let i = $index) {
+        <app-industry-card [industry]="industry" [appReveal]="i * 120" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ How requirements are handled -->
+<section id="process" class="section section--navy blueprint">
+  <div class="wrapper">
+    <app-section-heading
+      eyebrow="How manpower requirements are handled"
+      title="The right specialist. The right assignment."
+      intro="A structured approach to manpower deployment, so that client requirements are understood and appropriately matched with available technical expertise."
+      theme="light"
     />
 
-    @for (d of disciplines; track d.title; let odd = $odd) {
-      <article class="value" [class.value--reverse]="odd">
-        <div class="value__media" appReveal [attr.data-reveal]="odd ? 'right' : 'left'">
-          <img [src]="d.image.src" [alt]="d.image.alt" loading="lazy" />
-        </div>
-        <div class="value__body" appReveal="150">
-          <span class="value__index">0{{ $index + 1 }}</span>
-          <h3>{{ d.title }}</h3>
-          <p>{{ d.text }}</p>
-          <ul class="checklist value__roles">
-            @for (r of d.roles; track r) {
-              <li><app-icon name="check" [size]="16" /> {{ r }}</li>
-            }
-          </ul>
-        </div>
-      </article>
-    }
+    <ol class="timeline">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="timeline__item" [appReveal]="(i % 3) * 90">
+          <span class="timeline__year">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
 
-    <p class="disciplines__note" appReveal>
-      Our objective is to provide technically competent professionals who understand the equipment, operational
-      environment, and safety requirements of each assignment.
-    </p>
+    <div class="included" appReveal>
+      <h3>What is and is not included</h3>
+      <p>{{ scopeNote }}</p>
+    </div>
   </div>
 </section>
 
@@ -177,7 +211,4 @@
   </div>
 </section>
 
-<app-quote-cta ctaLabel="Explore industries" ctaRoute="/industries">
-  We believe that successful industrial operations begin with <strong>the right people</strong> — delivering
-  <strong>the right expertise</strong>, at the right time.
-</app-quote-cta>
+<app-cta-band />

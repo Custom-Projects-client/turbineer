@@ -39,7 +39,7 @@ a {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: $lavender;
+    background: $surface;
 
     img {
       @include cover-image;
@@ -57,7 +57,7 @@ a {
     padding: 0.35rem 0.75rem;
     border-radius: $radius-pill;
     background: rgba($white, 0.92);
-    color: $plum;
+    color: $navy;
     font-size: 0.75rem;
     font-weight: 700;
     backdrop-filter: blur(6px);
@@ -67,7 +67,7 @@ a {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: $purple;
+      background: $accent;
     }
   }
 
@@ -84,13 +84,13 @@ a {
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: $purple;
+    color: $accent;
   }
 
   &__name {
     margin: 0 0 0.6rem;
     font-size: 1.35rem;
-    color: $plum;
+    color: $navy;
   }
 
   &__summary {

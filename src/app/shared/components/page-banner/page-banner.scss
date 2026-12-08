@@ -12,7 +12,7 @@
   flex-direction: column;
   min-height: clamp(520px, 78vh, 820px);
   overflow: hidden;
-  background: $plum;
+  background: $navy;
 
   &::after {
     content: '';
@@ -20,8 +20,8 @@
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(90deg, rgba($plum-900, 0.78) 0%, rgba($plum-900, 0.35) 45%, rgba($plum-900, 0) 70%),
-      linear-gradient(0deg, rgba($plum-900, 0.65) 0%, rgba($plum-900, 0) 45%);
+      linear-gradient(90deg, rgba($navy-900, 0.78) 0%, rgba($navy-900, 0.35) 45%, rgba($navy-900, 0) 70%),
+      linear-gradient(0deg, rgba($navy-900, 0.65) 0%, rgba($navy-900, 0) 45%);
   }
 
   &__media img {
@@ -39,7 +39,7 @@
     flex: 1;
     display: flex;
     align-items: flex-end;
-    border-bottom: 10px solid $purple;
+    border-bottom: 10px solid $accent;
   }
 
   &__content {
@@ -89,7 +89,7 @@
     transition: color $duration-fast ease;
 
     @include hover {
-      color: $lime;
+      color: $orange;
     }
   }
 
@@ -120,7 +120,7 @@
     flex-direction: column;
     justify-content: flex-end;
     padding: clamp(1rem, 1.6vw, 1.5rem);
-    background: rgba($purple, var(--tile-opacity));
+    background: rgba($accent, var(--tile-opacity));
     color: $white;
     animation: fade-up 0.8s $ease-out both;
     animation-delay: calc(var(--i) * 60ms + 200ms);
@@ -155,7 +155,7 @@
 
   div {
     padding: 1rem 0.75rem;
-    background: $purple;
+    background: $accent;
     color: $white;
   }
 

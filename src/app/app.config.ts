@@ -6,14 +6,14 @@ import {
   withRouterConfig,
   withViewTransitions,
 } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withJsonpSupport } from '@angular/common/http';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    // XHR backend (default) so CV uploads can report progress.
-    provideHttpClient(),
+    // Careers submissions (Apps Script); JSONP reads the status check.
+    provideHttpClient(withJsonpSupport()),
     provideRouter(
       routes,
       withComponentInputBinding(),

@@ -17,7 +17,7 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
   min-height: 600px;
   max-height: 1100px;
   overflow: hidden;
-  background: $plum-900;
+  background: $navy-900;
 }
 
 .slide {
@@ -40,11 +40,11 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba($plum-900, 0.72) 0%, rgba($plum-900, 0.25) 50%, rgba($plum-900, 0) 75%),
-      linear-gradient(0deg, rgba($plum-900, 0.6) 0%, rgba($plum-900, 0) 35%);
+      linear-gradient(90deg, rgba($navy-900, 0.72) 0%, rgba($navy-900, 0.25) 50%, rgba($navy-900, 0) 75%),
+      linear-gradient(0deg, rgba($navy-900, 0.6) 0%, rgba($navy-900, 0) 35%);
 
     @include down(md) {
-      background: linear-gradient(0deg, rgba($plum-900, 0.95) 0%, rgba($plum-900, 0.82) 45%, rgba($plum-900, 0.2) 80%);
+      background: linear-gradient(0deg, rgba($navy-900, 0.95) 0%, rgba($navy-900, 0.82) 45%, rgba($navy-900, 0.2) 80%);
     }
   }
 
@@ -103,19 +103,24 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
     }
   }
 
-  // Reference: AcwaHeadline_Light 3rem white.
-  &__title {
+    &__title {
     margin: 0 0 1.25rem;
     font-family: $font-display-light;
     // Also capped by viewport height, so the headline fits short (laptop) windows.
-    font-size: clamp(2.2rem, min(1.4rem + 3.6vw, 1rem + 6.4vh), 4.5rem);
+    font-size: clamp(2rem, min(1.2rem + 3vw, 0.9rem + 5.6vh), 3.75rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
     color: $white;
   }
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   &__text {
-    max-width: 500px;
+    max-width: 540px;
     margin: 0 0 2rem;
     font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
     color: rgba($white, 0.88);
@@ -202,7 +207,7 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
 .hero__dot-fill {
   position: absolute;
   inset: 0;
-  background: $lime;
+  background: $orange;
   transform-origin: left;
   animation: progress linear both;
 
@@ -228,8 +233,8 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
   transition: all $duration $ease-out;
 
   @include hover {
-    background: $purple;
-    border-color: $purple;
+    background: $accent;
+    border-color: $accent;
   }
 
   &:first-child {
@@ -264,7 +269,7 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
     height: 8px;
     margin-left: -2px;
     border-radius: 2px;
-    background: $lime;
+    background: $orange;
     animation: scroll-hint 1.8s $ease-in-out infinite;
   }
 }

@@ -1,0 +1,107 @@
+@if (submission.phase() === 'sent') {
+  <div class="success" role="status" aria-live="polite" tabindex="-1">
+    <span class="success__icon"><app-icon name="check" [size]="28" [strokeWidth]="2.5" /></span>
+    <h3>Thank you — your message has been sent.</h3>
+    <p>It was received and emailed to the Turbineer team, who will reply to the email address you provided.</p>
+    <p class="success__ref">Message reference: <strong>{{ submission.reference() }}</strong></p>
+    <button type="button" class="btn btn--dark" (click)="startAnother()">Send another message</button>
+  </div>
+} @else if (submission.phase() === 'uncertain') {
+  <div class="success success--warn" role="alert" tabindex="-1">
+    <span class="success__icon"><app-icon name="clipboard" [size]="26" [strokeWidth]="2" /></span>
+    <h3>We could not confirm your message yet.</h3>
+    <p>It may still be processing. <strong>Please do not send it again</strong> — check again in a minute, or contact us with your reference.</p>
+    <p class="success__ref">Message reference: <strong>{{ submission.reference() }}</strong></p>
+    <p>Contact: <a [href]="'mailto:' + office.email">{{ office.email }}</a> · {{ office.phone }}</p>
+    <button type="button" class="btn btn--dark" (click)="submission.verify()">Check again</button>
+  </div>
+} @else {
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate [attr.aria-busy]="submission.busy()">
+    <!-- Honeypot: visually hidden and skipped by keyboard / screen readers. -->
+    <div class="hp" aria-hidden="true">
+      <label for="ct-website">Website</label>
+      <input id="ct-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <app-error-summary [problems]="problems()" [attempt]="attempt()" />
+
+    <div class="field">
+      <label class="field__label" for="ct-name">Name <span class="req">*</span></label>
+      <input id="ct-name" class="control" formControlName="name" autocomplete="name" [class.is-invalid]="invalid('name')" [attr.aria-invalid]="invalid('name')" />
+      @if (invalid('name')) {
+        <span class="field__error">Please enter your name.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="ct-email">Email <span class="req">*</span></label>
+      <input id="ct-email" type="email" class="control" formControlName="email" autocomplete="email" [class.is-invalid]="invalid('email')" [attr.aria-invalid]="invalid('email')" />
+      @if (invalid('email')) {
+        <span class="field__error">Please enter a valid email address.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="ct-phone">Phone <span class="req">*</span></label>
+      <input id="ct-phone" type="tel" class="control" formControlName="phone" autocomplete="tel" placeholder="+91 …" [class.is-invalid]="invalid('phone')" [attr.aria-invalid]="invalid('phone')" />
+      @if (invalid('phone')) {
+        <span class="field__error">Please enter a valid phone number.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="ct-subject">Subject <span class="req">*</span></label>
+      <input id="ct-subject" class="control" formControlName="subject" [class.is-invalid]="invalid('subject')" [attr.aria-invalid]="invalid('subject')" />
+      @if (invalid('subject')) {
+        <span class="field__error">Please add a subject.</span>
+      }
+    </div>
+
+    <div class="field form__full">
+      <label class="field__label" for="ct-message">Message <span class="req">*</span></label>
+      <textarea id="ct-message" class="control" formControlName="message" [class.is-invalid]="invalid('message')" [attr.aria-invalid]="invalid('message')"></textarea>
+      @if (invalid('message')) {
+        <span class="field__error">Please write a message (10–2,000 characters).</span>
+      }
+    </div>
+
+    @if (submission.phase() === 'failed') {
+      <div class="form__full alert" role="alert">
+        <strong>Your message was not sent.</strong>
+        <span>{{ submission.errorMessage() }}</span>
+        @if (submission.canRetry()) {
+          <span>Your message is still here — you can <strong>try again</strong> below (it will not create a duplicate).</span>
+        }
+        <span>You can also email <a [href]="'mailto:' + office.email">{{ office.email }}</a> or call {{ office.phone }}.</span>
+      </div>
+    }
+
+    <div class="form__full form__actions">
+      <button type="submit" class="btn btn--dark" [disabled]="submission.busy()">
+        @switch (submission.phase()) {
+          @case ('sending') {
+            <span class="spinner spinner--light" aria-hidden="true"></span> Sending message…
+          }
+          @case ('verifying') {
+            <span class="spinner spinner--light" aria-hidden="true"></span> Confirming delivery…
+          }
+          @case ('failed') {
+            {{ submission.canRetry() ? 'Try Again' : 'Send Message' }}
+            <app-icon name="arrow-right" [size]="18" />
+          }
+          @default {
+            Send Message
+            <app-icon name="arrow-right" [size]="18" />
+          }
+        }
+      </button>
+      <span class="form__note" aria-live="polite">
+        @switch (submission.phase()) {
+          @case ('sending') { Emailing your message to our team… }
+          @case ('verifying') { Checking that your message arrived — please wait. }
+          @default { <span class="req">*</span> Required fields }
+        }
+      </span>
+    </div>
+  </form>
+}

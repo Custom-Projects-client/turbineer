@@ -45,22 +45,33 @@
   }
 
   &--primary {
-    background: $lime;
-    color: $plum;
+    background: $orange;
+    color: $navy;
 
     @include hover {
-      background: $lime-600;
-      box-shadow: 0 10px 24px rgba($lime-600, 0.35);
+      background: $orange-600;
+      box-shadow: 0 10px 24px rgba($orange-600, 0.35);
     }
   }
 
   &--dark {
-    background: $plum;
+    background: $navy;
     color: $white;
 
     @include hover {
-      background: $purple;
-      box-shadow: 0 10px 24px rgba($purple, 0.35);
+      background: $accent;
+      box-shadow: 0 10px 24px rgba($accent, 0.35);
+    }
+  }
+
+  // Outlined, for light backgrounds
+  &--outline {
+    border-color: $grey-300;
+    background: $white;
+    color: $navy;
+
+    @include hover {
+      border-color: $navy;
     }
   }
 
@@ -71,7 +82,7 @@
     @include hover {
       background: $white;
       border-color: $white;
-      color: $plum;
+      color: $navy;
     }
   }
 
@@ -102,15 +113,15 @@
     width: 40px;
     height: 40px;
     flex-shrink: 0;
-    border: 2px solid $purple;
+    border: 2px solid $accent;
     border-radius: $radius;
-    color: $purple;
+    color: $accent;
     transition: all $duration $ease-out;
   }
 
   @include hover {
     .arrow-link__box {
-      background: $purple;
+      background: $accent;
       color: $white;
       transform: translateX(3px);
     }
@@ -126,9 +137,9 @@
 
     @include hover {
       .arrow-link__box {
-        background: $lime;
-        border-color: $lime;
-        color: $plum;
+        background: $orange;
+        border-color: $orange;
+        color: $navy;
       }
     }
   }
@@ -141,19 +152,19 @@
   gap: 0.4rem;
   padding: 0.3rem 0.75rem;
   border-radius: $radius-pill;
-  background: $lavender;
-  color: $plum;
+  background: $surface;
+  color: $navy;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.4;
 
   &--lime {
-    background: $lime;
+    background: $orange;
   }
 
   &--glass {
-    background: rgba($plum, 0.55);
+    background: rgba($navy, 0.55);
     color: $white;
     backdrop-filter: blur(6px);
   }

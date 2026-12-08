@@ -1,6 +1,11 @@
-import { Discipline, Equipment, HeroSlide, Office, Reason, ServiceStep, Stat } from '../models/content.models';
+import { Equipment, HeroSlide, Office, Reason, Service, ServiceStep, Stat } from '../models/content.models';
 
-/** All copy below is taken from the TURBINEER company profile (TURBINEER website.PDF). */
+/**
+ * Website copy. Sources:
+ *  - TURBINEER company profile (TURBINEER website.PDF) — facts, equipment, roles, process.
+ *  - Turbineer_Final Correction.pdf — structure, positioning and the expanded page copy.
+ * Nothing here should go beyond what those documents state.
+ */
 
 export const COMPANY = {
   name: 'Turbineer Industrial Services Private Limited',
@@ -22,59 +27,52 @@ const IMG = 'assets/images/';
 export const HERO_SLIDES: HeroSlide[] = [
   {
     eyebrow: 'Global Rotating Equipment Specialists',
-    title: 'Precision manpower for critical rotating equipment.',
-    text: 'Turbineer Industrial Services Private Limited deploys qualified and experienced rotating equipment specialists to support critical industrial operations worldwide.',
+    title: 'Specialist Manpower for Critical Rotating Equipment',
+    text: 'Turbineer focuses on manpower requirements involving turbines, compressors, pumps and mechanical seals for customers operating in power generation, oil and gas, and petrochemical environments.',
     image: {
       src: `${IMG}hero/home-1.webp`,
       mobileSrc: `${IMG}hero/home-1-mobile.webp`,
       alt: 'Gas turbine with its casing opened, showing the compressor blade rows',
     },
-    cta: { label: 'Who we are', route: '/about' },
+    cta: { label: 'Request Manpower', route: '/contact', fragment: 'manpower-enquiry' },
+    secondaryCta: { label: 'Explore Specialist Services', route: '/services' },
   },
   {
-    eyebrow: 'Operational excellence',
-    title: 'When uptime is non-negotiable, expertise makes the difference.',
-    text: 'From turbine installation and commissioning to compressor overhauls and mechanical seal maintenance, we connect businesses with the technical expertise they need.',
+    eyebrow: 'Specialist services',
+    title: 'Turbines, compressors, pumps and mechanical seals.',
+    text: 'Four rotating-equipment categories: turbine specialists, compressor specialists, pump technicians and mechanical seal experts.',
     image: {
       src: `${IMG}hero/home-2.webp`,
       mobileSrc: `${IMG}hero/home-2-mobile.webp`,
-      alt: 'Technician servicing the casing and piping of a gas turbine',
+      alt: 'Technician working on the casing and piping of a gas turbine',
     },
-    cta: { label: 'Our equipment expertise', route: '/about' },
+    cta: { label: 'Explore Specialist Services', route: '/services' },
   },
   {
     eyebrow: 'Industries we serve',
-    title: 'Built for the world’s most demanding sectors.',
-    text: 'Specialist manpower for power generation, petrochemical plants and oil & gas refineries — wherever critical rotating equipment operations demand it.',
+    title: 'Power generation, oil & gas and petrochemical.',
+    text: 'Specialist manpower for critical rotating equipment in the industries where reliability matters most.',
     image: {
       src: `${IMG}hero/home-3.webp`,
       mobileSrc: `${IMG}hero/home-3-mobile.webp`,
       alt: 'Aerial view of a refinery and petrochemical complex',
     },
-    cta: { label: 'Explore industries', route: '/industries' },
+    cta: { label: 'Explore Industries', route: '/industries' },
   },
   {
-    eyebrow: 'For engineers & technical professionals',
+    eyebrow: 'Careers',
     title: 'Join our global engineering network.',
-    text: 'Experienced rotating equipment professionals: register your experience, qualifications, certifications and availability for global opportunities.',
+    text: 'Engineers and technical professionals in rotating equipment: share your qualifications, equipment experience and preferred role.',
     image: {
       src: `${IMG}hero/home-4.webp`,
       mobileSrc: `${IMG}hero/home-4-mobile.webp`,
       alt: 'Technician working on industrial process equipment and valves',
     },
-    cta: { label: 'Submit your CV', route: '/contact', fragment: 'apply' },
+    cta: { label: 'Submit Your CV', route: '/careers', fragment: 'apply' },
   },
 ];
 
-/** Factual counts of the capabilities described in the company profile. */
-export const COMPANY_STATS: Stat[] = [
-  { value: 5, label: 'Rotating equipment specialisms', icon: 'fan' },
-  { value: 3, label: 'Core industries served', icon: 'factory' },
-  { value: 3, label: 'Technical disciplines', icon: 'layers' },
-  { value: 13, label: 'Specialist roles', icon: 'users' },
-  { value: 5, label: 'Step service approach', icon: 'clipboard' },
-];
-
+/** Rotating-equipment categories from the company profile (§2). */
 export const EQUIPMENT: Equipment[] = [
   {
     id: 'steam-turbines',
@@ -129,11 +127,28 @@ export const EQUIPMENT: Equipment[] = [
   },
 ];
 
-export const DISCIPLINES: Discipline[] = [
+/** The four specialist service categories (Correction PDF §3; detail from the company profile §2–§3). */
+export const SERVICES: Service[] = [
   {
-    title: 'Turbine specialists',
-    text: 'Engineers who understand gas and steam turbine operation, combustion and rotor behaviour — from installation and commissioning through to major overhauls.',
-    image: { src: `${IMG}sections/discipline-turbine.webp`, alt: 'Technician working on a gas turbine module' },
+    id: 'turbine-specialists',
+    key: 'turbine',
+    title: 'Turbine Specialists',
+    icon: 'fan',
+    summary:
+      'Discuss manpower requirements for turbine-related equipment and work scopes. Share the turbine type, required role, skills and site details so the requirement can be assessed accurately.',
+    description: [
+      'Gas turbine specialists with OEM-level expertise in gas turbine operation, maintenance, inspection, and overhaul, covering heavy-frame, aero-derivative, and industrial gas turbines.',
+      'Steam turbine specialists for installation, commissioning, maintenance, and overhaul of industrial and utility-scale steam turbines across power generation and process industries.',
+    ],
+    image: { src: `${IMG}services/turbine-rotor.webp`, alt: 'Steam turbine rotor with its blade stages, supported in a maintenance workshop' },
+    specialisms: ['Gas turbine specialists', 'Steam turbine specialists', 'Turbine-related technical manpower'],
+    capabilities: [
+      'Combustion systems',
+      'Hot section inspections',
+      'Turbine maintenance and overhauls',
+      'Compressor instrumentation',
+      'Performance optimisation',
+    ],
     roles: [
       'Gas Turbine Engineers',
       'Steam Turbine Engineers',
@@ -141,24 +156,85 @@ export const DISCIPLINES: Discipline[] = [
       'Rotor Dynamics Specialists',
       'Turbine Installation & Commissioning Engineers',
     ],
+    equipment: ['Heavy-frame gas turbines', 'Aero-derivative gas turbines', 'Industrial gas turbines', 'Industrial and utility-scale steam turbines'],
   },
   {
-    title: 'Compressor specialists',
-    text: 'Specialists for centrifugal compressors in critical process service, covering overhauls, dry gas seals and performance.',
-    image: { src: `${IMG}sections/discipline-compressor.webp`, alt: 'Packaged compressor unit installed in an industrial hall' },
-    roles: [
-      'Centrifugal Compressor Engineers',
-      'Compressor Overhaul Technicians',
-      'Dry Gas Seal Specialists',
-      'Compressor Performance Specialists',
+    id: 'compressor-specialists',
+    key: 'compressor',
+    title: 'Compressor Specialists',
+    icon: 'gauge',
+    summary:
+      'Describe the compressor equipment, operating environment and specialist roles required. Relevant experience and available scope are confirmed before an enquiry is accepted.',
+    description: [
+      'Experienced centrifugal compressor specialists supporting critical process applications in refineries, petrochemical plants, and gas processing facilities.',
     ],
+    image: { src: `${IMG}sections/discipline-compressor.webp`, alt: 'Packaged compressor unit installed in an industrial plant' },
+    specialisms: ['Centrifugal compressor specialists', 'Compressor-related technical manpower', 'Dry gas seal and lube oil system experience'],
+    capabilities: [
+      'Impeller inspection',
+      'Dry gas seal systems',
+      'Compressor overhauls',
+      'Lube oil systems',
+      'Compressor maintenance and troubleshooting',
+    ],
+    roles: ['Centrifugal Compressor Engineers', 'Compressor Overhaul Technicians', 'Dry Gas Seal Specialists', 'Compressor Performance Specialists'],
+    equipment: ['Centrifugal compressors', 'Refinery compressors', 'Cracked gas compressors', 'Dry gas seal and lube oil systems'],
   },
   {
-    title: 'Pump & mechanical specialists',
-    text: 'Technicians and experts for industrial pumps, mechanical seals, hydraulic systems and wider rotating equipment.',
+    id: 'pump-technicians',
+    key: 'pump',
+    title: 'Pump Technicians',
+    icon: 'droplet',
+    summary:
+      'Outline the pump type, application, site conditions and technician skills required. Provide headcount and deployment timing for a clear requirement review.',
+    description: [
+      'Technical professionals experienced in industrial pump maintenance and associated auxiliary equipment across demanding process environments.',
+    ],
     image: { src: `${IMG}sections/discipline-pump.webp`, alt: 'Technician servicing the casing of a centrifugal pump' },
-    roles: ['Pump Technicians', 'Mechanical Seal Experts', 'Hydraulic Systems Specialists', 'Rotating Equipment Technicians'],
+    specialisms: ['Industrial pump specialists', 'Pump-related technical manpower', 'Auxiliary and hydraulic system experience'],
+    capabilities: [
+      'Centrifugal pumps',
+      'Pump installation and alignment',
+      'Hydraulic systems',
+      'Preventive and corrective maintenance',
+      'Troubleshooting and performance monitoring',
+    ],
+    roles: ['Pump Technicians', 'Hydraulic Systems Specialists', 'Rotating Equipment Technicians'],
+    equipment: ['Centrifugal pumps', 'Process pumps', 'Crude charge pumps', 'Pump auxiliary and hydraulic systems'],
   },
+  {
+    id: 'mechanical-seal-experts',
+    key: 'seal',
+    title: 'Mechanical Seal Experts',
+    icon: 'seal',
+    summary:
+      'Specify the seal arrangement, equipment context and support role required. The seal-related scope and personnel experience are confirmed before the requirement is accepted.',
+    description: [
+      'Specialists supporting mechanical seal installation, inspection, maintenance, and troubleshooting for critical rotating machinery.',
+    ],
+    image: { src: `${IMG}industries/manpower-seal.webp`, alt: 'Cartridge mechanical seal and seal face components' },
+    specialisms: ['Mechanical seal specialists', 'Seal-related technical manpower', 'Experience across critical rotating machinery'],
+    capabilities: ['Mechanical seal installation', 'Seal inspection', 'Seal maintenance', 'Seal troubleshooting'],
+    roles: ['Mechanical Seal Experts', 'Rotating Equipment Technicians'],
+    equipment: ['Mechanical seals on pumps', 'Mechanical seal systems', 'Critical rotating machinery'],
+  },
+];
+
+/** Every specialist role named in the company profile (§3). */
+export const SPECIALIST_ROLES: string[] = [
+  'Gas Turbine Engineers',
+  'Steam Turbine Engineers',
+  'Combustion Specialists',
+  'Rotor Dynamics Specialists',
+  'Turbine Installation & Commissioning Engineers',
+  'Centrifugal Compressor Engineers',
+  'Compressor Overhaul Technicians',
+  'Dry Gas Seal Specialists',
+  'Compressor Performance Specialists',
+  'Pump Technicians',
+  'Mechanical Seal Experts',
+  'Hydraulic Systems Specialists',
+  'Rotating Equipment Technicians',
 ];
 
 export const REASONS: Reason[] = [
@@ -189,6 +265,7 @@ export const REASONS: Reason[] = [
   },
 ];
 
+/** How a manpower requirement is handled (company profile §6 "Our Service Approach"). */
 export const SERVICE_STEPS: ServiceStep[] = [
   {
     title: 'Requirement understanding',
@@ -212,17 +289,20 @@ export const SERVICE_STEPS: ServiceStep[] = [
   },
 ];
 
-/** PDF §7 — "Our Manpower Solutions Cover". */
-export const MANPOWER_SOLUTIONS = [
-  'Gas and steam turbine specialists',
-  'Centrifugal compressor engineers',
-  'Pump technicians',
-  'Mechanical seal experts',
-  'Installation and commissioning professionals',
-  'Maintenance and overhaul specialists',
+/** What to include in a manpower enquiry (Correction PDF §2 and §6). */
+export const ENQUIRY_CHECKLIST = [
+  'The equipment the work involves',
+  'The specialist roles and skills you need',
+  'How many people are required',
+  'Where the work will take place',
+  'When support is expected to begin',
 ];
 
-/** PDF §8 — "We Welcome Professionals Specialising In". */
+/** Engagement scope statement (Correction PDF §3, §5). */
+export const SCOPE_NOTE =
+  'Turbineer provides specialist manpower. For each requirement, the team confirms the availability and suitability of the requested personnel and states clearly whether the engagement covers manpower supply only or any separately agreed supervision or execution scope.';
+
+/** Company profile §8 — "We Welcome Professionals Specialising In". */
 export const ENGINEER_SPECIALISATIONS = [
   'Gas turbines',
   'Steam turbines',
@@ -234,22 +314,25 @@ export const ENGINEER_SPECIALISATIONS = [
   'Overhaul and inspection',
 ];
 
-/** Options for the candidate application form (PDF §2, §4, §8). */
-export const APPLICATION_SPECIALIZATIONS = [
-  'Gas Turbine',
-  'Steam Turbine',
-  'Centrifugal Compressor',
-  'Pump',
-  'Mechanical Seal',
-  'Rotating Equipment Maintenance',
-  'Installation & Commissioning',
-  'Overhaul & Inspection',
-  'Other',
+/** Factual counts of items listed in the company profile. */
+export const COMPANY_STATS: Stat[] = [
+  { value: SERVICES.length, label: 'Specialist service categories', icon: 'layers' },
+  { value: 3, label: 'Industries supported', icon: 'factory' },
+  { value: SPECIALIST_ROLES.length, label: 'Specialist roles', icon: 'users' },
+  { value: SERVICE_STEPS.length, label: 'Step requirement process', icon: 'clipboard' },
 ];
 
-export const APPLICATION_INDUSTRIES = ['Power Generation', 'Petrochemical Plants', 'Oil & Gas Refineries', 'Open to any industry'];
+// ------------------------------------------------------------------ Form options
 
-export const APPLICATION_AVAILABILITY = ['Immediate', 'Within 2 weeks', 'Within 1 month', 'Within 3 months', 'Other (see message)'];
+export const INDUSTRY_OPTIONS = ['Power Generation', 'Oil & Gas', 'Petrochemical', 'Other'];
 
-/** Same-origin serverless endpoint (functions/api/applications.ts). */
-export const APPLICATION_ENDPOINT = '/api/applications';
+/** Equipment type options; `key` matches Service.key so service links can pre-select it. */
+export const EQUIPMENT_OPTIONS: { key: string; label: string }[] = [
+  { key: 'turbine', label: 'Turbine (gas / steam)' },
+  { key: 'compressor', label: 'Centrifugal compressor' },
+  { key: 'pump', label: 'Pump' },
+  { key: 'seal', label: 'Mechanical seal' },
+  { key: 'multiple', label: 'Multiple / other equipment' },
+];
+
+export const PREFERRED_ROLE_OPTIONS = [...SPECIALIST_ROLES, 'Other (see message)'];

@@ -53,6 +53,7 @@ const ICONS = {
   },
   users: { paths: [circle(9, 7, 4), 'M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2', 'M16 3.13a4 4 0 0 1 0 7.75', 'M21 21v-2a4 4 0 0 0-3-3.85'] },
   zap: { paths: ['M13 2 3 14h9l-1 8 10-12h-9l1-8z'] },
+  shield: { paths: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4'] },
   award: { paths: [circle(12, 8, 6), 'M15.48 12.89 17 22l-5-3-5 3 1.52-9.11'] },
   handshake: {
     paths: [

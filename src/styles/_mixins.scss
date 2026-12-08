@@ -51,14 +51,14 @@
   }
 }
 
-/// Large light display heading (reference: AcwaHeadline_Light 2.625rem, purple).
-@mixin display-heading($size: clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem), $color: $purple) {
+/// Section display heading (Montserrat, navy).
+@mixin display-heading($size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem), $color: $navy) {
   margin: 0 0 $space-5;
   font-family: $font-display-light;
   font-weight: 400;
   font-size: $size;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: $color;
 }
 
@@ -70,7 +70,7 @@
   object-fit: cover;
 }
 
-@mixin focus-ring($color: $purple) {
+@mixin focus-ring($color: $accent) {
   outline: 2px solid $color;
   outline-offset: 3px;
 }

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, DOCUMENT, computed, eff
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { PRIMARY_NAV } from '../../data/navigation.data';
+import { PRIMARY_NAV, REQUEST_MANPOWER } from '../../data/navigation.data';
 import { Icon } from '../../../shared/components/icon/icon';
 
 @Component({
@@ -20,6 +20,7 @@ import { Icon } from '../../../shared/components/icon/icon';
 })
 export class Header {
   protected readonly nav = PRIMARY_NAV;
+  protected readonly cta = REQUEST_MANPOWER;
   protected readonly scrolled = signal(false);
   protected readonly activeMega = signal<number | null>(null);
   protected readonly mobileOpen = signal(false);

@@ -31,10 +31,15 @@
             <h2 class="slide__title">{{ slide.title }}</h2>
           }
           <p class="slide__text">{{ slide.text }}</p>
-          <a class="btn btn--primary" [routerLink]="slide.cta.route" [fragment]="slide.cta.fragment">
-            {{ slide.cta.label }}
-            <app-icon name="arrow-right" [size]="18" />
-          </a>
+          <div class="slide__actions">
+            <a class="btn btn--primary" [routerLink]="slide.cta.route" [fragment]="slide.cta.fragment">
+              {{ slide.cta.label }}
+              <app-icon name="arrow-right" [size]="18" />
+            </a>
+            @if (slide.secondaryCta; as second) {
+              <a class="btn btn--outline-light" [routerLink]="second.route" [fragment]="second.fragment">{{ second.label }}</a>
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -81,7 +86,7 @@
     </div>
   </div>
 
-  <a class="hero__scroll" routerLink="/" fragment="who-we-are" aria-label="Scroll to content">
+  <a class="hero__scroll" routerLink="/" fragment="who-we-are" aria-label="Scroll to content" tabindex="-1">
     <span></span>
   </a>
 </section>
