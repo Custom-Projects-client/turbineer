@@ -23,7 +23,7 @@ export interface EmailConfig {
 
 /** Apps Script Web App URL (deployment "Careers v1"; redeploy new versions under the same deployment). */
 export const FORMS_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbwDzwyBFDCA4Z3Ipg5PbyUhCrpDr1B-eVd9wtLGv_MgV06bqJEJccgBhvjpIiCIgK6W/exec';
+  'https://script.google.com/macros/s/AKfycbx7Axv_xwj74y0m93zePUTFh_lMP5Giin-pp970S3hRgCSJS03FENjzTO_m_ygdJ519/exec';
 
 /** Live website (`npm run build`). */
 export const EMAIL_CONFIG: EmailConfig = {

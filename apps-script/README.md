@@ -122,7 +122,7 @@ Each CV is then also saved as `YYYY-MM-DD_<ref>_<filename>`. Files inherit the f
 ## 6. Production checklist
 
 - [ ] Script deployed: Execute as **Me**, access **Anyone**. `setupTurbineer()` has been run.
-- [ ] `FORMS_ENDPOINT` set to the `/exec` URL. It is set already, for deployment `AKfycbwDzwy…`.
+- [ ] `FORMS_ENDPOINT` set to the `/exec` URL. It is set already, for deployment `AKfycbx7Axv…` (owned by rankyoudigitalclient@gmail.com).
 - [ ] The latest `Code.gs` (all three forms) is deployed as a **new version** of that deployment.
 - [ ] Local test (`npm start`): the Careers email with the CV, and both enquiry emails, received at the **stage** inbox. The CV opens.
 - [ ] Staging test (`npm run build:staging`): received at **rankyoudigitalclient@gmail.com**.
