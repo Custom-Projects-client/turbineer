@@ -70,7 +70,7 @@ Each email uses the same branded HTML table and includes the submission date and
 | ----- | ------- | ------ | ------------------------------------- |
 | Local testing | `npm start` | `stage` | rankyoudigitalclient@gmail.com |
 | Staging | `npm run build:staging` | `stage` | rankyoudigitalclient@gmail.com |
-| Live | `npm run build` | `live` | turbineer_001@outlook.com |
+| Live | `npm run build` | `live` | rankyoudigitalclient@gmail.com (temporary; switch to turbineer_001@outlook.com when the company is ready) |
 
 - The website only knows the public Web App URL (`FORMS_ENDPOINT` in `src/environments/email.config.ts`) and the target name.
 - The email addresses live in the script's Script Properties, so the endpoint cannot be used to email anyone else.

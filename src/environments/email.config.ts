@@ -8,7 +8,7 @@
  *
  *   npm start              → target 'stage' → rankyoudigitalclient@gmail.com
  *   npm run build:staging  → target 'stage' → rankyoudigitalclient@gmail.com
- *   npm run build          → target 'live'  → turbineer_001@outlook.com
+ *   npm run build          → target 'live'  → rankyoudigitalclient@gmail.com (temporary; company inbox later: turbineer_001@outlook.com)
  */
 export type FormsTarget = 'stage' | 'live';
 

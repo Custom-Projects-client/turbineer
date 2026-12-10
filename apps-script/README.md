@@ -23,7 +23,7 @@ The website only sends a **target name**. The script maps it to an address held 
 | ------------- | ------- | ------ | --------- |
 | Local testing | `npm start` | `stage` | rankyoudigitalclient@gmail.com |
 | Staging | `npm run build:staging` | `stage` | rankyoudigitalclient@gmail.com |
-| Live | `npm run build` | `live` | turbineer_001@outlook.com |
+| Live | `npm run build` | `live` | rankyoudigitalclient@gmail.com (temporary; switch to turbineer_001@outlook.com when the company is ready) |
 
 To stop accepting a target, remove it from `RECIPIENTS` in Script Properties.
 

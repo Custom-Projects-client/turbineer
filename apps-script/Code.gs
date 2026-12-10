@@ -54,7 +54,8 @@ function setupTurbineer() {
   PropertiesService.getScriptProperties().setProperties({
     RECIPIENTS: JSON.stringify({
       stage: 'rankyoudigitalclient@gmail.com',
-      live: 'turbineer_001@outlook.com',
+      // Temporary: all live submissions go to rankyoudigitalclient@gmail.com. Company inbox later: turbineer_001@outlook.com
+      live: 'rankyoudigitalclient@gmail.com',
     }),
     // Optional: ID of a private Google Drive folder for CV copies ('' = no archive).
     ARCHIVE_FOLDER_ID: '',
