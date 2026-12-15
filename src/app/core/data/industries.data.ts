@@ -18,7 +18,7 @@ export const INDUSTRIES: Industry[] = [
       'From combined-cycle gas turbine plants to steam-driven generation facilities, we provide specialist manpower to support reliable power generation operations.',
       'Our engineers understand the critical requirements of baseload and peaking power plants, where equipment reliability and operational efficiency are essential.',
     ],
-    image: { src: `${IMG}power-generation-wind.webp`, alt: 'Wind turbines at a power generation site, seen from above' },
+    image: { src: `${IMG}power-generation-wind.webp`, alt: 'Illustration of wind turbines and a transmission tower at dusk' },
     keyEquipment: 'Gas & steam turbines',
     supportType: 'Overhauls & shutdowns',
     supportAreas: [
@@ -42,7 +42,7 @@ export const INDUSTRIES: Industry[] = [
       'Refinery operations depend on the continuous performance of critical rotating equipment.',
       'Our technicians and engineers support the full spectrum of refinery rotating machinery, from crude charge pumps to cracked gas compressors, with a strong focus on technical competency and HSE compliance.',
     ],
-    image: { src: `${IMG}oil-gas-refineries.webp`, alt: 'Refinery process columns at an oil and gas facility under an evening sky' },
+    image: { src: `${IMG}oil-gas-refineries.webp`, alt: 'Illustration of refinery process columns and storage at dusk' },
     keyEquipment: 'Refinery machinery',
     supportType: 'HSE-compliant teams',
     supportAreas: [
@@ -72,7 +72,7 @@ export const INDUSTRIES: Industry[] = [
       'Petrochemical operations demand exceptional reliability from critical rotating machinery.',
       'We provide compressor, pump, and mechanical seal specialists with relevant process experience and the ability to work within demanding industrial and hazardous-area environments.',
     ],
-    image: { src: `${IMG}petrochemical-plants.webp`, alt: 'Industrial processing units and pipe racks at a coastal petrochemical plant' },
+    image: { src: `${IMG}petrochemical-plants.webp`, alt: 'Illustration of a petrochemical plant with process columns and stack emissions' },
     keyEquipment: 'Compressors & pumps',
     supportType: 'Turnarounds',
     supportAreas: [

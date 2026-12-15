@@ -15,7 +15,7 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
   height: 100vh;
   height: 100svh;
   min-height: 600px;
-  max-height: 1100px;
+  max-height: 880px;
   overflow: hidden;
   background: $navy-900;
 }
@@ -40,7 +40,7 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba($navy-900, 0.72) 0%, rgba($navy-900, 0.25) 50%, rgba($navy-900, 0) 75%),
+      linear-gradient(90deg, rgba($navy, 0.9) 0%, rgba($navy, 0.55) 42%, rgba($navy, 0.05) 75%),
       linear-gradient(0deg, rgba($navy-900, 0.6) 0%, rgba($navy-900, 0) 35%);
 
     @include down(md) {
@@ -103,13 +103,14 @@ $controls-space: calc(#{$controls-bottom} + 46px + 1.75rem);
     }
   }
 
-    &__title {
+  &__title {
     margin: 0 0 1.25rem;
-    font-family: $font-display-light;
+    font-family: $font-display-bold;
+    text-wrap: balance;
     // Also capped by viewport height, so the headline fits short (laptop) windows.
-    font-size: clamp(2rem, min(1.2rem + 3vw, 0.9rem + 5.6vh), 3.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(2rem, min(1.2rem + 2.6vw, 0.9rem + 5vh), 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
     color: $white;
   }
 

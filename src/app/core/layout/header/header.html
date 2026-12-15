@@ -1,5 +1,25 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
+<!-- Announcement ticker: seamless loop (the list is rendered twice), pauses on hover/focus. -->
+<div class="ticker" role="region" aria-label="Announcements">
+  <span class="ticker__badge"><span class="ticker__pulse"></span>Updates</span>
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      @for (copy of [0, 1]; track copy) {
+        <ul class="ticker__list" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+          @for (item of announcements; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+  <div class="ticker__contact">
+    <a [href]="'tel:' + tel"><app-icon name="phone" [size]="13" /> {{ office.phone }}</a>
+    <a [href]="'mailto:' + office.email"><app-icon name="mail" [size]="13" /> {{ office.email }}</a>
+  </div>
+</div>
+
 <header class="header">
   <div class="header__bar">
     <a class="header__brand" routerLink="/" aria-label="Turbineer Industrial Services — home">
@@ -39,44 +59,26 @@
             </a>
 
             @if (item.children) {
-              <div class="mega" [class.is-open]="activeMega() === i">
-                <div class="wrapper mega__inner">
-                  <div class="mega__intro">
-                    <p class="eyebrow">{{ item.label }}</p>
-                    <a class="mega__overview" [routerLink]="item.route">
-                      {{ item.overviewLabel ?? 'Overview' }}
-                      <app-icon name="arrow-right" [size]="18" />
-                    </a>
-                  </div>
-
-                  <ul class="mega__links">
-                    @for (link of item.children; track link.label) {
-                      <li>
-                        <a class="mega__link" [routerLink]="link.route" [fragment]="link.fragment">
-                          <span class="mega__link-icon"><app-icon name="arrow-right" [size]="16" /></span>
-                          <span>
-                            <strong>{{ link.label }}</strong>
-                            <small>{{ link.description }}</small>
-                          </span>
-                        </a>
-                      </li>
-                    }
-                  </ul>
-
-                  @if (item.feature; as feature) {
-                    <a class="mega__feature" [routerLink]="feature.route">
-                      <img [src]="feature.image" alt="" loading="lazy" />
-                      <span class="mega__feature-body">
-                        <strong>{{ feature.title }}</strong>
-                        <small>{{ feature.text }}</small>
-                        <span class="mega__feature-cta">
-                          {{ feature.cta }}
-                          <app-icon name="arrow-right" [size]="16" />
+              <div class="dropdown" [class.is-open]="activeMega() === i">
+                <ul class="dropdown__panel">
+                  @for (link of item.children; track link.label) {
+                    <li>
+                      <a class="dropdown__link" [routerLink]="link.route" [fragment]="link.fragment">
+                        <span>
+                          <strong>{{ link.label }}</strong>
+                          <small>{{ link.description }}</small>
                         </span>
-                      </span>
-                    </a>
+                        <app-icon name="arrow-right" [size]="16" />
+                      </a>
+                    </li>
                   }
-                </div>
+                  <li class="dropdown__all">
+                    <a [routerLink]="item.route">
+                      {{ item.overviewLabel ?? 'Overview' }}
+                      <app-icon name="arrow-right" [size]="16" />
+                    </a>
+                  </li>
+                </ul>
               </div>
             }
           </li>
@@ -85,7 +87,10 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--primary header__cta" [routerLink]="cta.route" [fragment]="cta.fragment">{{ cta.label }}</a>
+      <a class="btn btn--primary header__cta" [routerLink]="cta.route" [fragment]="cta.fragment">
+        {{ cta.label }}
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
       <button
         type="button"
         class="header__toggle"
@@ -142,11 +147,17 @@
         }
       </ul>
     </nav>
-    <a class="btn btn--primary btn--block" [routerLink]="cta.route" [fragment]="cta.fragment">
-      {{ cta.label }}
-      <app-icon name="arrow-right" [size]="18" />
-    </a>
+    <div class="drawer__footer">
+      <a class="btn btn--primary btn--block" [routerLink]="cta.route" [fragment]="cta.fragment">
+        {{ cta.label }}
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+      <div class="drawer__quick">
+        <a class="btn btn--outline" [href]="'tel:' + tel"><app-icon name="phone" [size]="16" /> Call</a>
+        <a class="btn btn--whatsapp" [href]="whatsapp" target="_blank" rel="noopener noreferrer">
+          <app-icon name="whatsapp" [size]="16" /> WhatsApp
+        </a>
+      </div>
+    </div>
   </div>
 </header>
-
-<div class="backdrop" [class.is-visible]="activeMega() !== null" aria-hidden="true"></div>

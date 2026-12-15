@@ -29,15 +29,17 @@ $border-light: rgba($white, 0.16);
 
 // Typography — Montserrat (headings) and Inter (body, buttons), self-hosted in assets/fonts.
 // The display families are weight-specific aliases of Montserrat (see _base.scss).
-$font-display-light: 'Montserrat Display Medium', 'Segoe UI', system-ui, sans-serif;
-$font-display: 'Montserrat Display Semibold', 'Segoe UI', system-ui, sans-serif;
+// Headings were stepped up one weight (500→600, 600→700) for a stronger hierarchy.
+$font-display-light: 'Montserrat Display Semibold', 'Segoe UI', system-ui, sans-serif;
+$font-display: 'Montserrat Display Bold', 'Segoe UI', system-ui, sans-serif;
 $font-display-bold: 'Montserrat Display Bold', 'Segoe UI', system-ui, sans-serif;
 $font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
 
 // Radii (reference: --common-radius 12px, card 4px)
 $radius-sm: 4px;
+$radius-btn: 8px;
 $radius: 12px;
-$radius-lg: 20px;
+$radius-lg: 16px;
 $radius-pill: 999px;
 
 // Spacing scale
@@ -62,11 +64,14 @@ $duration-slow: 0.7s;
 $shadow-sm: 0 2px 8px rgba($navy, 0.06);
 $shadow: 0 12px 32px rgba($navy, 0.1);
 $shadow-lg: 0 24px 60px rgba($navy, 0.18);
+$shadow-lift: 0 18px 40px -18px rgba($navy, 0.35);
 
 // Layout
-$container-max: 1360px;
-$header-height: 96px;
-$header-height-compact: 76px;
+$container-max: 1240px;
+$ticker-height: 36px; // announcement ticker above the navigation bar
+$header-bar: 80px; // navigation bar
+$header-height: $ticker-height + $header-bar; // total fixed header at the top of the page
+$header-height-compact: 72px; // bar only, once the page is scrolled (ticker slides away)
 
 // Breakpoints
 $breakpoints: (

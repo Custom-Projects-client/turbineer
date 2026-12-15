@@ -1,7 +1,7 @@
 @use 'tokens' as *;
 @use 'mixins' as *;
 
-// Primary button — reference: lime background, dark text, 12px radius.
+// Buttons — 8px radius, Inter semibold; primary is industrial orange with a soft glow.
 .btn {
   position: relative;
   display: inline-flex;
@@ -9,9 +9,9 @@
   justify-content: center;
   gap: 0.6rem;
   min-height: 48px;
-  padding: 0.8rem 1.5rem;
-  border: 2px solid transparent;
-  border-radius: $radius;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: $radius-btn;
   font-family: $font-body;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -47,10 +47,11 @@
   &--primary {
     background: $orange;
     color: $navy;
+    box-shadow: 0 10px 24px -12px rgba($orange-600, 0.9);
 
     @include hover {
-      background: $orange-600;
-      box-shadow: 0 10px 24px rgba($orange-600, 0.35);
+      background: #f5a252;
+      box-shadow: 0 14px 28px -12px rgba($orange-600, 0.95);
     }
   }
 
@@ -59,30 +60,42 @@
     color: $white;
 
     @include hover {
-      background: $accent;
-      box-shadow: 0 10px 24px rgba($accent, 0.35);
+      background: #1d2d44;
+      box-shadow: 0 10px 24px rgba($navy, 0.3);
     }
   }
 
   // Outlined, for light backgrounds
   &--outline {
-    border-color: $grey-300;
+    border-color: rgba($navy, 0.18);
     background: $white;
     color: $navy;
 
     @include hover {
       border-color: $navy;
+      background: $navy;
+      color: $white;
     }
   }
 
   &--outline-light {
-    border-color: rgba($white, 0.7);
+    border-color: rgba($white, 0.35);
     color: $white;
 
     @include hover {
       background: $white;
       border-color: $white;
       color: $navy;
+    }
+  }
+
+  &--whatsapp {
+    background: #25d366;
+    color: $white;
+
+    @include hover {
+      background: #1fb857;
+      box-shadow: 0 10px 24px -12px rgba(#1fb857, 0.9);
     }
   }
 

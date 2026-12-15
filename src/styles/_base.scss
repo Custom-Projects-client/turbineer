@@ -175,6 +175,11 @@ button {
   background: $grey-100;
 }
 
+// Intro block that runs straight into the next section of the same colour.
+.section--flush-bottom {
+  padding-bottom: 0;
+}
+
 .section--navy {
   background: $navy;
   color: rgba($white, 0.78);

@@ -22,6 +22,19 @@ export const HEAD_OFFICE: Office = {
   address: '38/1, Ward 5, PTR Colony, Uthamapalayam, Tamil Nadu, India – 625533',
 };
 
+/** Announcement ticker above the navigation — each line restates existing site content. */
+export const ANNOUNCEMENTS: string[] = [
+  'Global Rotating Equipment Specialists',
+  'Precision manpower for turbines, compressors, pumps and mechanical seals',
+  'Power generation · Oil & gas · Petrochemical',
+  'Manpower for projects, shutdowns, turnarounds and maintenance programmes',
+  'Installation, commissioning, maintenance, inspection and overhaul specialists',
+  'Engineers and technicians — submit your CV to join our technical network',
+];
+
+/** WhatsApp chat link for the head-office number (listed on the site as "Phone / WhatsApp"). */
+export const WHATSAPP_URL = `https://wa.me/${HEAD_OFFICE.phone.replace(/\D/g, '')}`;
+
 const IMG = 'assets/images/';
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -32,7 +45,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: {
       src: `${IMG}hero/home-1.webp`,
       mobileSrc: `${IMG}hero/home-1-mobile.webp`,
-      alt: 'Gas turbine with its casing opened, showing the compressor blade rows',
+      alt: 'Illustration of a gas turbine compressor face with its blade ring',
     },
     cta: { label: 'Request Manpower', route: '/contact', fragment: 'manpower-enquiry' },
     secondaryCta: { label: 'Explore Specialist Services', route: '/services' },
@@ -44,7 +57,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: {
       src: `${IMG}hero/home-2.webp`,
       mobileSrc: `${IMG}hero/home-2-mobile.webp`,
-      alt: 'Technician working on the casing and piping of a gas turbine',
+      alt: 'Illustration of a centrifugal impeller inside its volute casing',
     },
     cta: { label: 'Explore Specialist Services', route: '/services' },
   },
@@ -55,7 +68,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: {
       src: `${IMG}hero/home-3.webp`,
       mobileSrc: `${IMG}hero/home-3-mobile.webp`,
-      alt: 'Aerial view of a refinery and petrochemical complex',
+      alt: 'Illustration of a refinery skyline with a gas flare at dusk',
     },
     cta: { label: 'Explore Industries', route: '/industries' },
   },
@@ -66,7 +79,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: {
       src: `${IMG}hero/home-4.webp`,
       mobileSrc: `${IMG}hero/home-4-mobile.webp`,
-      alt: 'Technician working on industrial process equipment and valves',
+      alt: 'Illustration of a team of engineers in hard hats at an industrial plant',
     },
     cta: { label: 'Submit Your CV', route: '/careers', fragment: 'apply' },
   },
@@ -140,7 +153,7 @@ export const SERVICES: Service[] = [
       'Gas turbine specialists with OEM-level expertise in gas turbine operation, maintenance, inspection, and overhaul, covering heavy-frame, aero-derivative, and industrial gas turbines.',
       'Steam turbine specialists for installation, commissioning, maintenance, and overhaul of industrial and utility-scale steam turbines across power generation and process industries.',
     ],
-    image: { src: `${IMG}services/turbine-rotor.webp`, alt: 'Steam turbine rotor with its blade stages, supported in a maintenance workshop' },
+    image: { src: `${IMG}services/turbine-rotor.webp`, alt: 'Illustration of a turbine rotor with its blade stages' },
     specialisms: ['Gas turbine specialists', 'Steam turbine specialists', 'Turbine-related technical manpower'],
     capabilities: [
       'Combustion systems',
@@ -168,7 +181,7 @@ export const SERVICES: Service[] = [
     description: [
       'Experienced centrifugal compressor specialists supporting critical process applications in refineries, petrochemical plants, and gas processing facilities.',
     ],
-    image: { src: `${IMG}sections/discipline-compressor.webp`, alt: 'Packaged compressor unit installed in an industrial plant' },
+    image: { src: `${IMG}sections/discipline-compressor.webp`, alt: 'Illustration of a centrifugal compressor impeller in its volute casing' },
     specialisms: ['Centrifugal compressor specialists', 'Compressor-related technical manpower', 'Dry gas seal and lube oil system experience'],
     capabilities: [
       'Impeller inspection',
@@ -190,7 +203,7 @@ export const SERVICES: Service[] = [
     description: [
       'Technical professionals experienced in industrial pump maintenance and associated auxiliary equipment across demanding process environments.',
     ],
-    image: { src: `${IMG}sections/discipline-pump.webp`, alt: 'Technician servicing the casing of a centrifugal pump' },
+    image: { src: `${IMG}sections/discipline-pump.webp`, alt: 'Illustration of a motor-driven centrifugal pump set' },
     specialisms: ['Industrial pump specialists', 'Pump-related technical manpower', 'Auxiliary and hydraulic system experience'],
     capabilities: [
       'Centrifugal pumps',
@@ -212,7 +225,7 @@ export const SERVICES: Service[] = [
     description: [
       'Specialists supporting mechanical seal installation, inspection, maintenance, and troubleshooting for critical rotating machinery.',
     ],
-    image: { src: `${IMG}industries/manpower-seal.webp`, alt: 'Cartridge mechanical seal and seal face components' },
+    image: { src: `${IMG}industries/manpower-seal.webp`, alt: 'Illustration of mechanical seal rings on a shaft' },
     specialisms: ['Mechanical seal specialists', 'Seal-related technical manpower', 'Experience across critical rotating machinery'],
     capabilities: ['Mechanical seal installation', 'Seal inspection', 'Seal maintenance', 'Seal troubleshooting'],
     roles: ['Mechanical Seal Experts', 'Rotating Equipment Technicians'],

@@ -1,34 +1,33 @@
 <footer class="footer">
   <div class="wrapper">
-    <div class="footer__top">
-      <a routerLink="/" class="footer__logo" aria-label="Turbineer Industrial Services — home">
-        <img
-          src="assets/images/brand/turbineer-logo-reversed.webp"
-          alt="Turbineer Industrial Services — Connecting talent with industry"
-          width="601"
-          height="220"
-          loading="lazy"
-        />
-      </a>
-      <p class="footer__tagline">
-        Precision manpower <span>for critical</span> rotating <span>equipment.</span>
-      </p>
-    </div>
-
-    <div class="footer__middle">
-      <div class="footer__contact">
-        <a class="footer__card" routerLink="/contact">
-          <span class="footer__card-head">
-            <strong>Contact Us</strong>
-            <span class="footer__card-icon"><app-icon name="arrow-up-right" [size]="18" /></span>
-          </span>
-          <small>Manpower requests, general enquiries and CV submissions</small>
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a routerLink="/" class="footer__logo" aria-label="Turbineer Industrial Services — home">
+          <img
+            src="assets/images/brand/turbineer-logo-reversed.webp"
+            alt="Turbineer Industrial Services — Connecting talent with industry"
+            width="601"
+            height="220"
+            loading="lazy"
+          />
         </a>
+        <p class="footer__tagline">{{ company.tagline }}.</p>
+
         <address class="footer__address">
           <span><app-icon name="map-pin" [size]="16" /> {{ office.address }}</span>
           <a [href]="'tel:' + tel"><app-icon name="phone" [size]="16" /> {{ office.phone }}</a>
           <a [href]="'mailto:' + office.email"><app-icon name="mail" [size]="16" /> {{ office.email }}</a>
         </address>
+
+        <div class="footer__actions">
+          <a class="btn btn--primary" routerLink="/contact">
+            Contact Us
+            <app-icon name="arrow-right" [size]="16" />
+          </a>
+          <a class="footer__social" [href]="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat with Turbineer on WhatsApp">
+            <app-icon name="whatsapp" [size]="18" />
+          </a>
+        </div>
       </div>
 
       <nav class="footer__links" aria-label="Footer">

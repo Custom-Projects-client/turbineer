@@ -9,8 +9,8 @@ export interface BannerStat {
 }
 
 /**
- * Inner-page hero: full-bleed image, breadcrumb, title and the signature
- * 3×3 translucent purple mosaic from the reference design (optionally carrying key figures).
+ * Inner-page banner: navy band with an industrial illustration on the right, breadcrumb,
+ * title, subtitle and an optional row of key figures.
  */
 @Component({
   selector: 'app-page-banner',
@@ -32,15 +32,5 @@ export class PageBanner {
   protected readonly src = computed(() => {
     const img = this.image();
     return this.breakpoint.isMobile() && img.mobileSrc ? img.mobileSrc : img.src;
-  });
-
-  /** Nine mosaic tiles; the last row carries up to three stats. */
-  protected readonly tiles = computed(() => {
-    const stats = this.stats();
-    const opacities = [0, 0, 0.2, 0, 0.1, 0.3, 0.1, 0.4, 1];
-    return opacities.map((opacity, i) => ({
-      opacity,
-      stat: i >= 6 ? stats[i - 6] : undefined,
-    }));
   });
 }

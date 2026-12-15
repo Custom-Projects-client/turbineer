@@ -3,18 +3,148 @@
 
 $nav-bp: xl;
 
+// Fixed header = announcement ticker + white navigation bar. Once the page is scrolled the
+// whole block slides up by the ticker's height, leaving a compact sticky bar.
 :host {
   position: fixed;
-  inset: 0 0 auto;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   display: block;
+  transition: top $duration $ease-out;
 }
 
+:host(.is-compact) {
+  top: -$ticker-height;
+}
+
+// ------------------------------------------------------------------ Ticker
+.ticker {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: $ticker-height;
+  overflow: hidden;
+  background: $navy;
+  color: rgba($white, 0.85);
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.ticker__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  margin-inline: clamp(0.75rem, 2vw, 1.5rem) 0.75rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  background: $orange;
+  color: $navy;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ticker__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $navy;
+  animation: ticker-pulse 1.6s ease-in-out infinite;
+}
+
+.ticker__viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+// Two identical lists side by side; moving the track by -50% loops seamlessly.
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 55s linear infinite;
+
+  .ticker:hover &,
+  .ticker:focus-within & {
+    animation-play-state: paused;
+  }
+
+  @include reduced-motion {
+    animation-duration: 160s;
+  }
+}
+
+.ticker__list {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    &::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: $orange;
+    }
+  }
+}
+
+.ticker__contact {
+  display: none;
+  flex-shrink: 0;
+  gap: 1.25rem;
+  padding-inline: 1.25rem clamp(1.25rem, 3vw, 3rem);
+
+  @include up(lg) {
+    display: flex;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba($white, 0.85);
+    transition: color $duration-fast ease;
+
+    @include hover {
+      color: $orange;
+    }
+  }
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+// ------------------------------------------------------------------ Navigation bar
 // Solid white bar: the official logo keeps its original navy and orange on a light background.
 .header {
   position: relative;
   z-index: 2;
-  background: $white;
+  background: rgba($white, 0.97);
+  backdrop-filter: saturate(1.4) blur(8px);
   border-bottom: 1px solid $grey-200;
   transition:
     box-shadow $duration $ease-out,
@@ -23,7 +153,7 @@ $nav-bp: xl;
 
 :host(.is-compact) .header {
   border-bottom-color: transparent;
-  box-shadow: 0 6px 24px rgba($navy, 0.08);
+  box-shadow: 0 8px 28px -18px rgba($navy, 0.45);
 }
 
 .header__bar {
@@ -31,8 +161,9 @@ $nav-bp: xl;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  height: $header-height;
-  padding-inline: clamp(1.25rem, 3vw, 3rem);
+  height: $header-bar;
+  width: min(100% - 2.5rem, 1320px);
+  margin-inline: auto;
   transition: height $duration $ease-out;
 
   :host(.is-compact) & {
@@ -47,15 +178,15 @@ $nav-bp: xl;
   img {
     display: block;
     width: auto;
-    height: 64px;
+    height: 58px;
     transition: height $duration $ease-out;
 
     :host(.is-compact) & {
-      height: 54px;
+      height: 52px;
     }
 
     @include down(sm) {
-      height: 50px;
+      height: 48px;
     }
   }
 }
@@ -69,7 +200,8 @@ $nav-bp: xl;
 .header__cta {
   display: none;
   min-height: 44px;
-  padding-inline: 1.4rem;
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
 
   @include up(sm) {
     display: inline-flex;
@@ -81,9 +213,18 @@ $nav-bp: xl;
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: $radius;
-  background: $navy;
-  color: $white;
+  border: 1px solid $grey-200;
+  border-radius: $radius-btn;
+  color: $navy;
+  transition:
+    background-color $duration-fast ease,
+    color $duration-fast ease;
+
+  &[aria-expanded='true'] {
+    background: $navy;
+    border-color: $navy;
+    color: $white;
+  }
 
   @include up($nav-bp) {
     display: none;
@@ -103,10 +244,11 @@ $nav-bp: xl;
 .nav__list {
   display: flex;
   height: 100%;
-  gap: clamp(0.25rem, 1.1vw, 1.5rem);
+  gap: clamp(0.25rem, 0.8vw, 1rem);
 }
 
 .nav__item {
+  position: relative;
   display: flex;
   align-items: stretch;
 }
@@ -115,42 +257,46 @@ $nav-bp: xl;
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0 0.4rem;
-  color: $ink;
-  font-size: 0.9688rem;
-  font-weight: 600;
+  gap: 0.3rem;
+  padding: 0 0.6rem;
+  color: #475467;
+  font-size: 0.9375rem;
+  font-weight: 500;
   white-space: nowrap;
   transition: color $duration-fast ease;
 
-  // Orange underline on hover, focus and for the active page.
+  // Orange bar on the bottom edge of the header for the active page and on hover.
   &::after {
     content: '';
     position: absolute;
-    left: 0.4rem;
-    right: 0.4rem;
-    bottom: calc(50% - 1.15rem);
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: -1px;
     height: 3px;
-    border-radius: 2px;
+    border-radius: 3px 3px 0 0;
     background: $orange;
     transform: scaleX(0);
-    transform-origin: left;
     transition: transform $duration $ease-out;
   }
 
   app-icon {
-    opacity: 0.7;
+    opacity: 0.6;
     transition: transform $duration $ease-out;
   }
 
   &.is-active {
     color: $navy;
+    font-weight: 600;
   }
 
   &.is-active::after,
   &:focus-visible::after,
   .nav__item.is-open &::after {
     transform: scaleX(1);
+  }
+
+  .nav__item.is-open & {
+    color: $navy;
   }
 
   .nav__item.is-open & app-icon {
@@ -166,21 +312,18 @@ $nav-bp: xl;
   }
 }
 
-// ------------------------------------------------------------------ Services dropdown
-.mega {
+// ------------------------------------------------------------------ Dropdowns
+.dropdown {
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
-  padding: 2.25rem 0 2.5rem;
-  background: $white;
-  border-top: 1px solid $grey-200;
-  box-shadow: 0 24px 48px rgba($navy, 0.14);
+  left: -0.25rem;
+  width: 320px;
+  padding-top: 0.75rem;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
+  transform: translateY(6px);
   transition:
-    opacity $duration $ease-out,
+    opacity $duration-fast $ease-out,
     transform $duration $ease-out,
     visibility 0s linear $duration;
 
@@ -192,186 +335,94 @@ $nav-bp: xl;
   }
 }
 
-.mega__inner {
-  display: grid;
-  grid-template-columns: 220px 1fr 340px;
-  gap: 3rem;
-  align-items: start;
+.dropdown__panel {
+  padding: 0.5rem;
+  border: 1px solid $grey-200;
+  border-radius: $radius;
+  background: $white;
+  box-shadow: 0 24px 48px -20px rgba($navy, 0.35);
 }
 
-.mega__intro .eyebrow {
-  margin-bottom: 1rem;
-  color: $accent;
-}
-
-.mega__overview {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: $font-display;
-  font-size: 1.6rem;
-  line-height: 1.2;
-  color: $navy;
-  transition: color $duration-fast ease;
-
-  app-icon {
-    transition: transform $duration $ease-out;
-  }
-
-  @include hover {
-    color: $accent;
-
-    app-icon {
-      transform: translateX(4px);
-    }
-  }
-}
-
-.mega__links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1.5rem;
-}
-
-.mega__link {
+.dropdown__link {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 1rem;
-  border-radius: $radius;
-  color: $ink;
-  transition: background-color $duration $ease-out;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: $radius-btn;
+  transition: background-color $duration-fast ease;
 
   strong {
     display: block;
-    font-size: 0.9375rem;
+    font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.35;
     color: $navy;
   }
 
   small {
     display: block;
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
     color: $text-muted;
   }
 
-  &:focus-visible,
-  &:hover {
+  app-icon {
+    flex-shrink: 0;
+    color: $orange;
+    transition: transform $duration $ease-out;
+  }
+
+  &:hover,
+  &:focus-visible {
     background: $surface-50;
 
     strong {
       color: $accent;
     }
 
-    .mega__link-icon {
-      background: $orange;
-      border-color: $orange;
-      color: $navy;
+    app-icon {
+      transform: translateX(3px);
     }
   }
 }
 
-.mega__link-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  border: 2px solid $grey-300;
-  border-radius: $radius;
-  color: $navy;
-  transition: all $duration $ease-out;
-}
+.dropdown__all {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid $grey-200;
 
-.mega__feature {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: $radius;
-  aspect-ratio: 4 / 3;
-  color: $white;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    border-radius: $radius-btn;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $accent;
 
-  img {
-    @include cover-image;
-    transition: transform 0.8s $ease-out;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba($navy-900, 0.05) 20%, rgba($navy-900, 0.88));
-  }
-
-  @include hover {
-    img {
-      transform: scale(1.05);
+    &:hover,
+    &:focus-visible {
+      background: $surface-50;
     }
-  }
-}
-
-.mega__feature-body {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.5rem;
-
-  strong {
-    font-family: $font-display;
-    font-weight: 400;
-    font-size: 1.15rem;
-    line-height: 1.3;
-  }
-
-  small {
-    font-size: 0.8125rem;
-    color: rgba($white, 0.82);
-  }
-}
-
-.mega__feature-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: $orange;
-}
-
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  background: rgba($navy-900, 0.4);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity $duration $ease-out,
-    visibility 0s linear $duration;
-
-  &.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0s;
   }
 }
 
 // ------------------------------------------------------------------ Mobile drawer
+// Note: .header has backdrop-filter, which makes it the containing block for this fixed
+// drawer — so `top` is measured from the navigation bar, not from the viewport.
 .drawer {
   position: fixed;
-  top: $header-height;
+  top: $header-bar;
   left: 0;
   right: 0;
   height: calc(100dvh - #{$header-height});
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 2rem;
-  padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
   overflow-y: auto;
   background: $white;
   border-top: 1px solid $grey-200;
@@ -409,9 +460,9 @@ $nav-bp: xl;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 1.1rem 0;
+  padding: 1rem 0;
   font-family: $font-display;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: $navy;
   text-align: left;
 
@@ -449,7 +500,7 @@ $nav-bp: xl;
   a {
     display: block;
     padding: 0.55rem 0 0.55rem 1rem;
-    border-left: 2px solid $grey-200;
+    border-left: 2px solid rgba($orange, 0.4);
     color: $text;
     font-size: 1rem;
 
@@ -459,4 +510,15 @@ $nav-bp: xl;
       border-left-color: $orange;
     }
   }
+}
+
+.drawer__footer {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.drawer__quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }

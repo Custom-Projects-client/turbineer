@@ -28,61 +28,54 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid $border;
-  border-left: 1px solid $border;
-
-  @include up(sm) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @include up(lg) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  gap: 1rem;
 }
 
-// Reference: .who-we-are-right .box
 .stat {
   display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1.4rem 1.1rem;
-  border-right: 1px solid $border;
-  border-bottom: 1px solid $border;
-  transition: background-color $duration $ease-out;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid $grey-200;
+  border-radius: $radius;
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition:
+    transform $duration $ease-out,
+    box-shadow $duration $ease-out,
+    border-color $duration $ease-out;
 
   @include hover {
-    background: $surface-50;
-  }
-
-  &:last-child {
-    @include up(lg) {
-      grid-column: span 2;
-    }
+    transform: translateY(-3px);
+    border-color: rgba($orange, 0.5);
+    box-shadow: $shadow-lift;
   }
 
   &__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-btn;
+    background: rgba($orange, 0.12);
     color: $accent;
   }
 
   &__value {
     display: block;
-    font-family: $font-display;
+    font-family: $font-display-bold;
     font-weight: 400;
-    font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.75rem);
-    line-height: 1.1;
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    line-height: 1;
     color: $navy;
-
-    @include up(sm) {
-      white-space: nowrap;
-    }
   }
 
   &__label {
     display: block;
-    margin-top: 0.25rem;
+    margin-top: 0.4rem;
     font-size: 0.875rem;
-    line-height: 1.3;
-    color: $accent;
+    line-height: 1.35;
+    color: $text-muted;
   }
 }
 
@@ -287,20 +280,19 @@
   }
 }
 
-// ------------------------------------------------------------------ Feature bands
-.feature-band {
+// ------------------------------------------------------------------ Why Turbineer (navy, reason cards)
+.why {
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(620px, 100vh, 900px);
-  padding-block: 6rem;
   overflow: hidden;
-  color: rgba($white, 0.88);
+  padding-block: clamp(4rem, 2.5rem + 5vw, 6.5rem);
+  background: $navy;
+  color: rgba($white, 0.78);
 
   &__bg {
     @include cover-image;
     z-index: -2;
+    opacity: 0.55;
   }
 
   &::before {
@@ -308,72 +300,117 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, rgba($navy-900, 0.75) 0%, rgba($navy-900, 0.2) 60%, rgba($navy-900, 0) 100%);
-
-    @include down(md) {
-      background: rgba($navy-900, 0.6);
-    }
+    background-image:
+      linear-gradient(rgba($white, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($white, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
-  &__content {
-    max-width: 560px;
-
-    > p {
-      font-size: 1.0625rem;
-      margin-bottom: 2rem;
-    }
-  }
-
-  &__targets {
+  &__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin-bottom: 2.25rem;
-    border-radius: $radius;
-    overflow: hidden;
-    background: rgba($white, 0.2);
+    gap: 3rem;
+    align-items: center;
 
-    li {
-      display: flex;
-      flex-direction: column;
-      padding: 1.1rem 1rem;
-      background: rgba($navy, 0.55);
-      backdrop-filter: blur(6px);
+    @include up(lg) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
     }
+  }
 
-    strong {
-      font-family: $font-display-bold;
-      font-weight: 400;
-      font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
-      line-height: 1.1;
-      color: $orange;
-    }
-
-    span {
-      margin-top: 0.3rem;
-      font-size: 0.8125rem;
-      line-height: 1.35;
-    }
+  &__content > p {
+    font-size: 1.0625rem;
+    margin-bottom: 2rem;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem 2rem;
+    gap: 0.75rem;
   }
 
-  &--life::before {
-    background: linear-gradient(270deg, rgba($navy-900, 0.75) 0%, rgba($navy-900, 0.2) 60%, rgba($navy-900, 0) 100%);
+  &__cards {
+    display: grid;
+    gap: 1rem;
 
-    @include down(md) {
-      background: rgba($navy-900, 0.6);
+    @include up(sm) {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
-  &--life .wrapper {
-    display: flex;
-    justify-content: flex-end;
+  &__card {
+    padding: 1.5rem;
+    border: 1px solid rgba($white, 0.1);
+    border-radius: $radius;
+    background: rgba($white, 0.04);
+    backdrop-filter: blur(4px);
+    transition:
+      border-color $duration $ease-out,
+      background-color $duration $ease-out,
+      transform $duration $ease-out;
+
+    &:last-child:nth-child(odd) {
+      @include up(sm) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    app-icon {
+      color: $orange;
+    }
+
+    h3 {
+      margin: 0.9rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: $white;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: rgba($white, 0.68);
+    }
+
+    @include hover {
+      border-color: rgba($orange, 0.45);
+      background: rgba($white, 0.07);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ For engineers (image + text card)
+.join {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid $grey-200;
+  border-radius: $radius-lg;
+  background: $white;
+  box-shadow: $shadow-lift;
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__media {
+    position: relative;
+    min-height: 280px;
+
+    img {
+      @include cover-image;
+    }
+  }
+
+  &__body {
+    padding: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+
+    > p:not(.eyebrow) {
+      margin-bottom: 1.75rem;
+    }
+
+    .life-stat strong {
+      color: $navy;
+    }
   }
 }
 

@@ -7,167 +7,117 @@
 
 .footer {
   position: relative;
-  padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 2rem;
-  background: $navy-900;
-  color: rgba($white, 0.75);
-  overflow: hidden;
-}
+  isolation: isolate;
+  background: $navy-800;
+  color: rgba($white, 0.7);
+  font-size: 0.9rem;
 
-.footer__top {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-bottom: 2.5rem;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid $border-light;
-
-  @include up(md) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba($white, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($white, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 
-// Reversed (light) version of the logo on the dark footer.
-.footer__logo {
-  display: inline-block;
-
-  img {
-    display: block;
-    width: auto;
-    height: 92px;
-
-    @include down(sm) {
-      height: 72px;
-    }
-  }
-}
-
-// Reference: "Driving progress for people and the planet." — 3rem light, highlighted fragments.
-.footer__tagline {
-  max-width: 560px;
-  margin: 0;
-  font-family: $font-display-light;
-  font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
-  line-height: 1.15;
-  color: $white;
-
-  span {
-    color: $accent-300;
-  }
-}
-
-.footer__middle {
+.footer__main {
   display: grid;
   gap: 3rem;
-  padding-bottom: 2.5rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid $border-light;
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5rem) 3rem;
 
   @include up(lg) {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 4rem;
   }
 }
 
-.footer__card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 170px;
-  padding: 1.5rem;
-  border: 1px solid $border-light;
-  border-radius: $radius-sm;
-  transition: all $duration $ease-out;
-
-  strong {
-    font-family: $font-display;
-    font-weight: 400;
-    font-size: 1.4rem;
-    color: $white;
-  }
-
-  small {
-    font-size: 0.875rem;
-    color: $accent-300;
-    opacity: 0.7;
-    transition: opacity $duration;
-  }
-
-  @include hover {
-    background: rgba($white, 0.04);
-    border-color: $accent;
-
-    small {
-      opacity: 1;
-    }
-
-    .footer__card-icon {
-      background: $orange;
-      border-color: $orange;
-      color: $navy;
-    }
-  }
+.footer__logo img {
+  width: auto;
+  height: 64px;
 }
 
-.footer__card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.footer__card-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba($white, 0.6);
-  border-radius: 50%;
-  color: $white;
-  transition: all $duration $ease-out;
+.footer__tagline {
+  max-width: 360px;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba($white, 0.78);
 }
 
 .footer__address {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
   font-style: normal;
-  font-size: 0.9rem;
 
-  span,
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    word-break: break-word;
+  > * {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    line-height: 1.5;
   }
 
   app-icon {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
     color: $orange;
   }
 
-  a:hover {
-    color: $orange;
+  a {
+    transition: color $duration-fast ease;
+
+    @include hover {
+      color: $white;
+    }
+  }
+}
+
+.footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .btn {
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba($white, 0.08);
+  color: $white;
+  transition: background-color $duration-fast ease;
+
+  @include hover {
+    background: #25d366;
   }
 }
 
 .footer__links {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
 
   @include up(md) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  li + li {
-    margin-top: 0.8rem;
+  ul {
+    display: grid;
+    gap: 0.7rem;
   }
 
   a {
-    font-size: 0.9375rem;
-    color: rgba($white, 0.8);
+    position: relative;
     transition: color $duration-fast ease;
 
     @include hover {
@@ -177,37 +127,32 @@
 }
 
 .footer__heading {
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
   font-family: $font-body;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: $accent-300;
+  color: $orange;
 }
 
 .footer__bottom {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  font-size: 0.875rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba($white, 0.1);
+  font-size: 0.8rem;
 
-  @include up(lg) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  p {
+    margin: 0;
   }
 }
 
-.footer__copy {
-  margin: 0;
-}
-
 .footer__positioning {
-  margin: 0;
-  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: $accent-300;
+  color: $orange;
 }

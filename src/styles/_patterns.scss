@@ -84,7 +84,7 @@
     }
   }
 
-  &__body > p {
+  &__body > p:not(.eyebrow) {
     font-size: 1.0625rem;
   }
 }

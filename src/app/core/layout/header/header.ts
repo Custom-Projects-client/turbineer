@@ -3,6 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PRIMARY_NAV, REQUEST_MANPOWER } from '../../data/navigation.data';
+import { ANNOUNCEMENTS, HEAD_OFFICE, WHATSAPP_URL } from '../../data/company.data';
 import { Icon } from '../../../shared/components/icon/icon';
 
 @Component({
@@ -21,6 +22,10 @@ import { Icon } from '../../../shared/components/icon/icon';
 export class Header {
   protected readonly nav = PRIMARY_NAV;
   protected readonly cta = REQUEST_MANPOWER;
+  protected readonly announcements = ANNOUNCEMENTS;
+  protected readonly office = HEAD_OFFICE;
+  protected readonly tel = HEAD_OFFICE.phone.replace(/[^\d+]/g, '');
+  protected readonly whatsapp = WHATSAPP_URL;
   protected readonly scrolled = signal(false);
   protected readonly activeMega = signal<number | null>(null);
   protected readonly mobileOpen = signal(false);

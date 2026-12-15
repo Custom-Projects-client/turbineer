@@ -16,8 +16,9 @@ import { ApplicationForm } from './application-form/application-form';
 })
 export class Careers {
   protected readonly banner = {
-    src: 'assets/images/sections/engineers-bg.webp',
-    alt: 'Engineer reviewing documents beside industrial process equipment',
+    src: 'assets/images/banners/careers.webp',
+    mobileSrc: 'assets/images/banners/careers-mobile.webp',
+    alt: '',
   };
 
   protected readonly office = HEAD_OFFICE;

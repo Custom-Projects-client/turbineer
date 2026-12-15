@@ -23,7 +23,7 @@ export class Contact {
   protected readonly banner = {
     src: 'assets/images/banners/contact.webp',
     mobileSrc: 'assets/images/banners/contact-mobile.webp',
-    alt: 'Engineer in high-visibility clothing operating an industrial valve',
+    alt: '',
   };
 
   protected readonly company = COMPANY;

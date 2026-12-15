@@ -25,7 +25,7 @@
       @for (stat of stats; track stat.label; let i = $index) {
         <li class="stat" [appReveal]="i * 70">
           @if (stat.icon) {
-            <app-icon class="stat__icon" [name]="stat.icon" [size]="40" [strokeWidth]="1.6" />
+            <span class="stat__icon"><app-icon [name]="stat.icon" [size]="24" [strokeWidth]="1.8" /></span>
           }
           <div>
             <strong
@@ -84,10 +84,10 @@
 </section>
 
 <!-- ============================================================ Why Turbineer -->
-<section class="feature-band feature-band--why">
-  <img class="feature-band__bg" src="assets/images/sections/why-turbineer-bg.webp" alt="" loading="lazy" />
-  <div class="wrapper">
-    <div class="feature-band__content" appReveal>
+<section id="why-turbineer" class="why">
+  <img class="why__bg" src="assets/images/sections/why-turbineer-bg.webp" alt="" loading="lazy" />
+  <div class="wrapper why__grid">
+    <div class="why__content" appReveal>
       <p class="eyebrow eyebrow--light">Why Turbineer?</p>
       <h2 class="display-heading display-heading--light">We don’t just fill positions — we deploy expertise.</h2>
       <p>
@@ -95,22 +95,24 @@
         success. We focus on providing professionals whose experience, qualifications, and technical capabilities align
         with the specific requirements of each project.
       </p>
-      <ul class="feature-band__targets">
-        <li><strong>Global</strong><span>talent network</span></li>
-        <li><strong>Rapid</strong><span>mobilisation support</span></li>
-        <li><strong>Verified</strong><span>compliance &amp; certification</span></li>
-      </ul>
-      <div class="feature-band__actions">
-        <a class="btn btn--primary" routerLink="/about" fragment="why-turbineer">
-          Why Turbineer
+      <div class="why__actions">
+        <a class="btn btn--primary" routerLink="/contact" fragment="manpower-enquiry">
+          Request Manpower
           <app-icon name="arrow-right" [size]="18" />
         </a>
-        <a class="arrow-link arrow-link--light" routerLink="/contact" fragment="manpower-enquiry">
-          <span class="arrow-link__box"><app-icon name="clipboard" [size]="18" /></span>
-          Request Manpower
-        </a>
+        <a class="btn btn--outline-light" routerLink="/about">About Us</a>
       </div>
     </div>
+
+    <ul class="why__cards">
+      @for (r of reasons; track r.title; let i = $index) {
+        <li class="why__card" [appReveal]="i * 80">
+          <app-icon [name]="r.icon" [size]="24" [strokeWidth]="1.8" />
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.text }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 
@@ -170,28 +172,32 @@
 </section>
 
 <!-- ============================================================ For engineers -->
-<section class="feature-band feature-band--life">
-  <img class="feature-band__bg" src="assets/images/sections/engineers-bg.webp" alt="" loading="lazy" />
+<section class="section section--tint">
   <div class="wrapper">
-    <div class="feature-band__content" appReveal>
-      <p class="eyebrow eyebrow--light">For engineers &amp; technical professionals</p>
-      <h2 class="display-heading display-heading--light">Join our global engineering network.</h2>
-      <div class="life-stat">
-        <app-icon name="users" [size]="44" [strokeWidth]="1.6" />
-        <div>
-          <strong [appCountUp]="specialisations"></strong>
-          <span>Specialisations we welcome</span>
-        </div>
+    <div class="join" appReveal>
+      <div class="join__media">
+        <img src="assets/images/sections/contact-engineers.webp" alt="Illustration of two engineers in hard hats at an industrial plant" loading="lazy" />
       </div>
-      <p>
-        Are you an experienced rotating equipment professional looking for international career opportunities? We
-        welcome qualified engineers, technicians, and specialists who want to become part of our growing technical
-        network across power generation, petrochemical, and oil &amp; gas industries.
-      </p>
-      <a class="arrow-link arrow-link--light" routerLink="/careers" fragment="apply">
-        Submit Your CV
-        <span class="arrow-link__box"><app-icon name="file" [size]="18" /></span>
-      </a>
+      <div class="join__body">
+        <p class="eyebrow">For engineers &amp; technical professionals</p>
+        <h2 class="display-heading">Join our global engineering network.</h2>
+        <div class="life-stat">
+          <app-icon name="users" [size]="40" [strokeWidth]="1.6" />
+          <div>
+            <strong [appCountUp]="specialisations"></strong>
+            <span>Specialisations we welcome</span>
+          </div>
+        </div>
+        <p>
+          Are you an experienced rotating equipment professional looking for international career opportunities? We
+          welcome qualified engineers, technicians, and specialists who want to become part of our growing technical
+          network across power generation, petrochemical, and oil &amp; gas industries.
+        </p>
+        <a class="btn btn--primary" routerLink="/careers" fragment="apply">
+          Submit Your CV
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+      </div>
     </div>
   </div>
 </section>

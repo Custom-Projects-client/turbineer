@@ -30,7 +30,7 @@
 
   <div class="wrapper split">
     <div class="split__media" appReveal data-reveal="left">
-      <img src="assets/images/about/turbine-test-bed.webp" alt="Engineers reviewing a steam turbine generator package on a factory test bed" loading="lazy" width="1071" height="714" />
+      <img src="assets/images/sections/discipline-pump.webp" alt="Illustration of a motor-driven pump set on its baseplate" loading="lazy" width="1600" height="1000" />
     </div>
     <div class="split__body" appReveal="150">
       <p class="eyebrow">Customers we support</p>
@@ -67,14 +67,14 @@
   <div class="wrapper">
     <div class="purpose">
       <figure class="purpose__card" appReveal data-reveal="left">
-        <img src="assets/images/sections/purpose-uptime.webp" alt="Technician inspecting the fan stage of a turbine engine" loading="lazy" />
+        <img src="assets/images/services/turbine-rotor.webp" alt="Illustration of a turbine rotor with its blade stages" loading="lazy" />
         <figcaption>
           <p class="eyebrow eyebrow--light">Our belief</p>
           <h3>When uptime is non-negotiable, expertise makes the difference.</h3>
         </figcaption>
       </figure>
       <figure class="purpose__card" appReveal="150" data-reveal="right">
-        <img src="assets/images/sections/purpose-expertise.webp" alt="Technician inspecting turbine components by hand" loading="lazy" />
+        <img src="assets/images/sections/contact-engineers.webp" alt="Illustration of two engineers in hard hats at an industrial plant" loading="lazy" />
         <figcaption>
           <p class="eyebrow eyebrow--light">Our commitment</p>
           <h3>The right expertise, at the right time, wherever critical rotating equipment operations demand it.</h3>
@@ -111,82 +111,12 @@
   </div>
 </section>
 
-<!-- ============================================================ Industries supported -->
-<section id="industries" class="section">
-  <div class="wrapper">
-    <app-section-heading
-      eyebrow="Industries supported"
-      title="Power generation, oil & gas and petrochemical."
-      intro="Every industry has unique operational challenges. The relevant manpower requirement depends on the equipment involved, the role and skills needed, site conditions and the agreed work scope."
-    >
-      <a sectionAction class="arrow-link" routerLink="/industries">
-        All industries
-        <span class="arrow-link__box"><app-icon name="arrow-right" [size]="18" /></span>
-      </a>
-    </app-section-heading>
-
-    <div class="industry-grid">
-      @for (industry of industries; track industry.id; let i = $index) {
-        <app-industry-card [industry]="industry" [appReveal]="i * 120" />
-      }
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ How requirements are handled -->
-<section id="process" class="section section--navy blueprint">
-  <div class="wrapper">
-    <app-section-heading
-      eyebrow="How manpower requirements are handled"
-      title="The right specialist. The right assignment."
-      intro="A structured approach to manpower deployment, so that client requirements are understood and appropriately matched with available technical expertise."
-      theme="light"
-    />
-
-    <ol class="timeline">
-      @for (step of steps; track step.title; let i = $index) {
-        <li class="timeline__item" [appReveal]="(i % 3) * 90">
-          <span class="timeline__year">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.text }}</p>
-        </li>
-      }
-    </ol>
-
-    <div class="included" appReveal>
-      <h3>What is and is not included</h3>
-      <p>{{ scopeNote }}</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============================================================ Mantra -->
 <section class="mantra">
-  <img src="assets/images/sections/mantra.webp" alt="" loading="lazy" />
+  <img src="assets/images/hero/home-4.webp" alt="" loading="lazy" />
   <div class="wrapper mantra__inner" appReveal>
     <p class="eyebrow eyebrow--light">Our belief</p>
     <p class="mantra__text">Successful industrial operations begin with the <em>right people</em>.</p>
-  </div>
-</section>
-
-<!-- ============================================================ Why Turbineer -->
-<section id="why-turbineer" class="section section--tint">
-  <div class="wrapper">
-    <app-section-heading
-      eyebrow="Why Turbineer?"
-      title="We don’t just fill positions — we deploy expertise."
-      intro="At Turbineer Industrial Services, we recognise that technical manpower is more than a resource. It is a critical component of operational success. We focus on providing professionals whose experience, qualifications, and technical capabilities align with the specific requirements of each project."
-    />
-
-    <ul class="cards-3">
-      @for (r of reasons; track r.title; let i = $index) {
-        <li class="info-card" [appReveal]="(i % 3) * 100">
-          <span class="info-card__icon"><app-icon [name]="r.icon" [size]="34" [strokeWidth]="1.6" /></span>
-          <h3>{{ r.title }}</h3>
-          <p>{{ r.text }}</p>
-        </li>
-      }
-    </ul>
   </div>
 </section>
 
@@ -194,7 +124,7 @@
 <section id="commitment" class="section">
   <div class="wrapper">
     <figure class="chairman" appReveal>
-      <img src="assets/images/sections/commitment.webp" alt="Engineers in hard hats meeting on an industrial site" loading="lazy" />
+      <img src="assets/images/industries/oil-gas-refineries.webp" alt="Illustration of a refinery skyline at dusk" loading="lazy" />
       <blockquote>
         <p class="eyebrow">Our commitment — expertise you can depend on.</p>
         <p>

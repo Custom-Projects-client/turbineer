@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { COMPANY_STATS, ENGINEER_SPECIALISATIONS, HERO_SLIDES, SERVICE_STEPS, SERVICES } from '../../core/data/company.data';
+import { COMPANY_STATS, ENGINEER_SPECIALISATIONS, HERO_SLIDES, REASONS, SERVICE_STEPS, SERVICES } from '../../core/data/company.data';
 import { INDUSTRIES } from '../../core/data/industries.data';
 import { HeroCarousel } from './hero-carousel/hero-carousel';
 import { Icon } from '../../shared/components/icon/icon';
@@ -22,5 +22,6 @@ export class Home {
   protected readonly services = SERVICES;
   protected readonly industries = INDUSTRIES;
   protected readonly steps = SERVICE_STEPS;
+  protected readonly reasons = REASONS;
   protected readonly specialisations = ENGINEER_SPECIALISATIONS.length;
 }

@@ -9,8 +9,8 @@
   ]"
 />
 
-<!-- ============================================================ Intro + overview -->
-<section class="section">
+<!-- ============================================================ Intro -->
+<section class="section section--flush-bottom">
   <div class="wrapper">
     <div class="intro">
       <h2 class="intro__statement" appReveal>
@@ -22,20 +22,6 @@
         against confirmed capabilities.
       </p>
     </div>
-
-    <ol class="model">
-      @for (industry of industries; track industry.id; let i = $index) {
-        <li class="model__step" [appReveal]="i * 120">
-          <span class="model__num">0{{ i + 1 }}</span>
-          <h3>{{ industry.name }}</h3>
-          <p>{{ industry.focus }}</p>
-          <a class="arrow-link model__link" routerLink="/industries" [fragment]="industry.id">
-            View industry
-            <span class="arrow-link__box"><app-icon name="arrow-right" [size]="18" /></span>
-          </a>
-        </li>
-      }
-    </ol>
   </div>
 </section>
 
@@ -98,36 +84,6 @@
     </div>
   </section>
 }
-
-<!-- ============================================================ Specialist manpower -->
-<section id="manpower" class="section section--navy blueprint field">
-  <div class="wrapper">
-    <app-section-heading
-      eyebrow="Specialist services"
-      title="Manpower across four rotating-equipment categories."
-      intro="Need experienced technical professionals for an upcoming project, shutdown, turnaround, or maintenance programme? Share the equipment, roles, headcount, site location and start date."
-      theme="light"
-    />
-
-    <div class="field__gallery">
-      @for (s of manpower; track s.title; let i = $index) {
-        <a class="field__item" routerLink="/services" [fragment]="s.id" [appReveal]="i * 80">
-          <img [src]="s.image.src" [alt]="s.image.alt" loading="lazy" />
-          <span class="field__caption">{{ s.title }}</span>
-        </a>
-      }
-    </div>
-
-    <ul class="field__diff">
-      @for (r of reasons; track r.title; let i = $index) {
-        <li [appReveal]="i * 90">
-          <app-icon [name]="r.icon" [size]="40" [strokeWidth]="1.6" />
-          <span>{{ r.title }}</span>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
 
 <app-cta-band
   title="Specialist manpower for power generation, oil & gas and petrochemical sites."
