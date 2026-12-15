@@ -15,9 +15,117 @@
 <meta property="og:url" content="https://turbineer.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/images/brand/turbineer-logo-reversed.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="app.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Turbineer Industrial Services Private Limited",
+        "alternateName": "Turbineer",
+        "url": "https://turbineer.vercel.app/",
+        "logo": "https://turbineer.vercel.app/assets/images/brand/turbineer-logo.webp",
+        "email": "turbineer_001@outlook.com",
+        "telephone": "+91 95666 08816",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "38/1, Ward 5, PTR Colony",
+          "addressLocality": "Uthamapalayam",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "625533",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": ["Turbine specialists", "Compressor specialists", "Pump technicians", "Mechanical seal experts"]
+      }
+    </script>
+    <style>
+      /* Logo page loader: shown instantly, before the app loads; removed by App once the first page is ready. */
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        background: #101c2c;
+        transition: opacity 3.5s ease, visibility 0.5s ease;
+      }
+      #app-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loader__inner {
+        display: grid;
+        justify-items: center;
+        gap: 28px;
+      }
+      .loader__logo {
+        position: relative;
+        width: min(280px, 64vw);
+        aspect-ratio: 601 / 220;
+        animation: loader-in 2.7s ease-out both;
+      }
+      .loader__logo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      /* A light sweep that passes over the logo shape only. */
+      .loader__logo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) no-repeat;
+        background-size: 250% 100%;
+        -webkit-mask: url('assets/images/brand/turbineer-logo-reversed.webp') center / contain no-repeat;
+        mask: url('assets/images/brand/turbineer-logo-reversed.webp') center / contain no-repeat;
+        animation: loader-shine 1.8s ease-in-out 0.4s infinite;
+      }
+      .loader__bar {
+        position: relative;
+        width: min(180px, 44vw);
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .loader__bar::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 40%;
+        border-radius: inherit;
+        background: #f28c28;
+        animation: loader-bar 1.2s ease-in-out infinite;
+      }
+      @keyframes loader-in {
+        from { opacity: 0; transform: translateY(8px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes loader-shine {
+        from { background-position: 150% 0; }
+        to { background-position: -50% 0; }
+      }
+      @keyframes loader-bar {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(250%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader__logo, .loader__logo::after, .loader__bar::before { animation: none; }
+        .loader__bar::before { width: 100%; opacity: 0.6; }
+      }
+    </style>
+    <noscript><style>#app-loader { display: none; }</style></noscript>
 </head>
 <body>
+    <div id="app-loader" role="status" aria-label="Loading Turbineer Industrial Services">
+      <div class="loader__inner">
+        <div class="loader__logo">
+          <img src="assets/images/brand/turbineer-logo-reversed.webp" width="601" height="220" alt="" />
+        </div>
+        <div class="loader__bar"></div>
+      </div>
+    </div>
 <div id="root"><p style="font:16px Inter,sans-serif;padding:40px;color:#101c2c">Loading Turbineer…</p></div>
 <script>
 // Old page URLs (/careers, /contact#apply …) → hash routes used by this single-page site.
@@ -27,5 +135,22 @@ var a=location.hash.replace(/^#/,"");location.replace("/#"+(known.indexOf(p)>-1?
 </script>
 <script src="forms.js"></script>
 <script src="app.js"></script>
+<script>
+// Fade out the logo loader once the page has rendered and the fonts are ready (at least 2 s on screen).
+(function () {
+  var loader = document.getElementById("app-loader");
+  if (!loader) return;
+  function hide() {
+    var wait = Math.max(0, 2000 - performance.now());
+    setTimeout(function () {
+      loader.classList.add("is-done");
+      setTimeout(function () { loader.remove(); }, 600);
+    }, wait);
+  }
+  window.addEventListener("load", function () {
+    Promise.race([document.fonts ? document.fonts.ready : null, new Promise(function (r) { setTimeout(r, 2000); })]).then(hide);
+  });
+})();
+</script>
 </body>
 </html>
