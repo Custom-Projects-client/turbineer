@@ -104,3 +104,37 @@ await sharp(Buffer.from(B)).webp({ quality: 82 }).toFile(`${OUT}/engineers-netwo
 await sharp(Buffer.from(A)).resize(800).png().toFile('D:/tmp/shots/illus-A.png');
 await sharp(Buffer.from(B)).resize(800).png().toFile('D:/tmp/shots/illus-B.png');
 console.log('ok');
+
+// C — Technical recruitment (16:10): engineer profile cards being screened and verified
+function profileCard(x, y, s, highlight) {
+  const stroke = highlight ? ORANGE : '#3a4c63';
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-150" y="-200" width="300" height="400" rx="22" fill="#132033" stroke="${stroke}" stroke-width="${highlight ? 5 : 3}"/>
+    <circle cx="0" cy="-95" r="62" fill="#1d2d44"/>
+    <circle cx="0" cy="-102" r="26" fill="#c9d3df"/>
+    <path d="M-44,-46 Q0,-80 44,-46 L44,-36 L-44,-36Z" fill="#c9d3df"/>
+    <path d="M-30,-118 A30,28 0 0 1 30,-118Z" fill="${ORANGE}"/><rect x="-36" y="-121" width="72" height="7" rx="3" fill="${ORANGE}"/>
+    <rect x="-100" y="0" width="200" height="16" rx="8" fill="#c9d3df" opacity=".85"/>
+    <rect x="-80" y="34" width="160" height="12" rx="6" fill="#5d6d84"/>
+    <rect x="-110" y="82" width="140" height="10" rx="5" fill="#3a4c63"/><rect x="-110" y="106" width="180" height="10" rx="5" fill="#3a4c63"/><rect x="-110" y="130" width="120" height="10" rx="5" fill="#3a4c63"/>
+    ${highlight ? `<circle cx="112" cy="-168" r="40" fill="${ORANGE}"/><path d="M92,-168 L106,-152 L134,-184" stroke="#0a1220" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<circle cx="112" cy="-168" r="30" fill="#1d2d44" stroke="#3a4c63" stroke-width="3"/>`}
+  </g>`;
+}
+const C = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">${defs}
+  <rect width="1600" height="1000" fill="url(#sky)"/>${grid(1600, 1000)}
+  <rect y="560" width="1600" height="300" fill="url(#horizon)"/>
+  ${skyline(900, 0.8)}${flare(123, 742)}${flare(1452, 712)}
+  <rect y="900" width="1600" height="100" fill="#0a1220"/>
+  <circle cx="800" cy="450" r="330" fill="url(#glow)" opacity=".5"/>
+  ${profileCard(470, 470, 0.95, false)}
+  ${profileCard(1130, 470, 0.95, false)}
+  ${profileCard(800, 440, 1.15, true)}
+  <g transform="translate(1010 640) rotate(-35)">
+    <circle r="92" fill="#8fc3f2" fill-opacity=".12" stroke="#c9d3df" stroke-width="16"/>
+    <rect x="-14" y="96" width="28" height="150" rx="12" fill="${ORANGE}"/>
+  </g>
+</svg>`;
+fs.writeFileSync(`${OUT}/recruitment.svg`, C);
+await sharp(Buffer.from(C)).webp({ quality: 82 }).toFile(`${OUT}/recruitment.webp`);
+await sharp(Buffer.from(C)).resize(800).png().toFile('D:/tmp/shots/illus-C.png');
+console.log('ok C');
