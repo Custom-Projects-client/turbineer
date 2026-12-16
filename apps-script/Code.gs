@@ -18,7 +18,7 @@
  *   MANPOWER_ENQUIRY: enquiry{ name, company, email, phone, industry, equipment, requiredRole,
  *                     headcount, siteLocation, startDate }
  *   GENERAL_ENQUIRY:  enquiry{ name, email, phone, subject, message }, cv?{ name, type, size, data(base64) }
- * Response (JSON): { ok: true, ref, status: 'sent', duplicate? }
+ * Response (JSON): { ok: true, ref, status: 'sent', attached (number of files attached), duplicate? }
  *               or { ok: false, ref, code, message, retryable, fields? }
  *
  * Status check (GET, JSONP): ?action=status&ref=...&callback=fn
@@ -95,7 +95,8 @@ function doPost(e) {
       });
       if (mail.attachments.length) archive_(mail.attachments[0], ref, config.archiveFolderId); // optional; never blocks the email
       mark_(ref, 'sent');
-      return json_({ ok: true, ref: ref, status: 'sent' });
+      // `attached` lets the website confirm a CV really went out with the email.
+      return json_({ ok: true, ref: ref, status: 'sent', attached: mail.attachments.length });
     } catch (sendError) {
       mark_(ref, 'failed');
       if (!sendError.turbineer && /too many times|quota|limit exceeded/i.test(String(sendError && sendError.message))) {

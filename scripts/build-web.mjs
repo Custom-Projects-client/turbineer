@@ -34,6 +34,12 @@ patch(',Fs=10;', ',Fs=5;', 'CV max 5 MB (server limit)');
 patch('or DOCX, maximum 10 MB)', 'or DOCX, maximum 5 MB)', 'CV size text');
 // Corrections DOCX: keep the prototype's optional "Upload your CV" on the Enquire Now form
 // (forms.js sends it with the general enquiry; apps-script/Code.gs attaches it).
+// Enquire Now: say so honestly when the email went out but the CV attachment was not confirmed.
+patch(
+  'children:t.result.mode==="sent"?"Our team will contact you on your mobile / WhatsApp number.":',
+  'children:t.result.mode==="sent"?"Our team will contact you on your mobile / WhatsApp number.":t.result.mode==="nocv"?`Your details reached our team and we will contact you on your mobile / WhatsApp number. However, we could not confirm that your CV was attached — please apply on the Careers page or email your CV to ${J.email}.`:',
+  'enquire now: CV not confirmed message'
+);
 // Corrections DOCX: remove the "Specialist services" band (Turbines, compressors, pumps and
 // mechanical seals · Explore Specialist Services · Industries) shown above "Contact us".
 patch('function Lt(){return(0,he.jsxs)("section"', 'function Lt(){return null}function Lt_removed(){return(0,he.jsxs)("section"', 'remove specialist services band');

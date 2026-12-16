@@ -123,7 +123,7 @@ Each CV is then also saved as `YYYY-MM-DD_<ref>_<filename>`. Files inherit the f
 
 - [ ] Script deployed: Execute as **Me**, access **Anyone**. `setupTurbineer()` has been run.
 - [ ] `FORMS_ENDPOINT` set to the `/exec` URL. It is set already, for deployment `AKfycbx7Axv…` (owned by rankyoudigitalclient@gmail.com).
-- [ ] The latest `Code.gs` (all three forms) is deployed as a **new version** of that deployment.
+- [ ] The latest `Code.gs` (all three forms, including the optional CV on Enquire Now and the `attached` count) is deployed as a **new version** of that deployment. Until then, Enquire Now CVs are not attached and the website tells the visitor so.
 - [ ] Local test (`npm start`): the Careers email with the CV, and both enquiry emails, received at the **stage** inbox. The CV opens.
 - [ ] Staging test (`npm run build:staging`): received at **rankyoudigitalclient@gmail.com**.
 - [ ] Live test, after approval to deploy: received at **turbineer_001@outlook.com**. Check Junk; mark it *Not junk* if needed.

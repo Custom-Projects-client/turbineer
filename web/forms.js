@@ -12,7 +12,8 @@
  *   Request Manpower      → MANPOWER_ENQUIRY
  *
  * app.js calls window.TurbineerForms.submit(formKey, formData) and expects
- *   { ok: true, mode: 'sent', reference }  or  { ok: false, error }.
+ *   { ok: true, mode: 'sent' | 'nocv', reference }  or  { ok: false, error }.
+ *   'nocv' = the enquiry was emailed but the script did not confirm the CV attachment.
  */
 (function () {
   'use strict';
@@ -248,15 +249,21 @@
         payload.target = CONFIG.target;
         payload.startedAt = startedAt();
         payload.website = ''; // honeypot (always empty for people)
+        // Enquire Now: the CV is optional, so the email can go out without it. Only report full
+        // success when the script confirms the file was attached ('nocv' tells the visitor otherwise).
+        var cvSent = formKey === 'enquiry' && !!payload.cv;
         return post(payload).then(
           function (res) {
-            if (res && res.ok) return { ok: true, mode: 'sent', reference: res.ref || ref };
+            if (res && res.ok) {
+              var cvMissing = cvSent && !res.duplicate && !(Number(res.attached) >= 1);
+              return { ok: true, mode: cvMissing ? 'nocv' : 'sent', reference: res.ref || ref };
+            }
             return { ok: false, error: errorText(res || {}) };
           },
           function () {
             // Request may or may not have reached the server: verify, never re-send.
             return verify(ref).then(function (st) {
-              if (st === 'sent') return { ok: true, mode: 'sent', reference: ref };
+              if (st === 'sent') return { ok: true, mode: cvSent ? 'nocv' : 'sent', reference: ref };
               if (st === 'uncertain') {
                 return { ok: false, error: 'We could not confirm your submission (reference ' + ref + '). Please email or WhatsApp us before submitting again' };
               }
