@@ -17,7 +17,7 @@
  *                     experience, preferredRole, equipmentExperience, message }, cv{ name, type, size, data(base64) }
  *   MANPOWER_ENQUIRY: enquiry{ name, company, email, phone, industry, equipment, requiredRole,
  *                     headcount, siteLocation, startDate }
- *   GENERAL_ENQUIRY:  enquiry{ name, email, phone, subject, message }
+ *   GENERAL_ENQUIRY:  enquiry{ name, email, phone, subject, message }, cv?{ name, type, size, data(base64) }
  * Response (JSON): { ok: true, ref, status: 'sent', duplicate? }
  *               or { ok: false, ref, code, message, retryable, fields? }
  *
@@ -258,6 +258,16 @@ function buildGeneral_(req) {
   if (!d.subject) bad.push('subject');
   if (d.message.length < 10) bad.push('message');
   invalidIf_(bad);
+  // Optional CV (the "Enquire Now" form): same checks as Careers, attached to the email.
+  var cv = req.cv ? validateCv_(req.cv) : null;
+  var rows = [
+    ['Name', d.name],
+    ['Email', d.email, 'email'],
+    ['Phone', d.phone],
+    ['Subject', d.subject],
+    ['Message', d.message],
+  ];
+  if (cv) rows.push(['Attached CV', cv.safeName + ' (' + formatSize_(cv.size) + ')']);
   return {
     senderName: 'TURBINEER Website',
     replyTo: d.email,
@@ -265,15 +275,11 @@ function buildGeneral_(req) {
     label: 'General Enquiry',
     title: d.subject,
     subtitle: ['From', d.name],
-    rows: [
-      ['Name', d.name],
-      ['Email', d.email, 'email'],
-      ['Phone', d.phone],
-      ['Subject', d.subject],
-      ['Message', d.message],
-    ],
-    note: 'Sent from the general enquiry form on the TURBINEER website. Reply to this email to answer directly.',
-    attachments: [],
+    rows: rows,
+    note: cv
+      ? 'The visitor’s CV is attached to this email. Reply to this email to answer directly.'
+      : 'Sent from the general enquiry form on the TURBINEER website. Reply to this email to answer directly.',
+    attachments: cv ? [Utilities.newBlob(cv.bytes, ALLOWED_EXT[cv.ext], cv.safeName)] : [],
   };
 }
 

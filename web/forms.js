@@ -7,7 +7,7 @@
  * only says which target ('stage' or 'live') to use.
  *
  *   Careers application   → CAREERS            (with CV)
- *   Enquire Now (quick)   → GENERAL_ENQUIRY
+ *   Enquire Now (quick)   → GENERAL_ENQUIRY    (optional CV attached)
  *   Contact Us enquiry    → GENERAL_ENQUIRY
  *   Request Manpower      → MANPOWER_ENQUIRY
  *
@@ -113,17 +113,27 @@
     });
   }
 
+  /** Enquire Now: optional CV, sent with the enquiry and attached to the email by the script. */
   function quickEnquiry(fd) {
-    return {
+    var cv = fd.get('cv') || fd.get('cvFile');
+    var hasCv = cv instanceof File && cv.size > 0;
+    var payload = {
       form: 'GENERAL_ENQUIRY',
       enquiry: {
         name: get(fd, 'fullName'),
         email: get(fd, 'email'),
         phone: get(fd, 'mobile'),
         subject: 'Enquire Now – website enquiry',
-        message: cut('Qualification: ' + get(fd, 'qualification') + '\n\nSent from the "Enquire Now" form. Please contact this person on their mobile / WhatsApp number.', 2000),
+        message: cut('Qualification: ' + get(fd, 'qualification') +
+          (hasCv ? '\nCV uploaded: ' + cv.name : '') +
+          '\n\nSent from the "Enquire Now" form. Please contact this person on their mobile / WhatsApp number.', 2000),
       },
     };
+    if (!hasCv) return payload;
+    return toBase64(cv).then(function (data) {
+      payload.cv = { name: cv.name, type: cv.type, size: cv.size, data: data };
+      return payload;
+    });
   }
 
   function contact(fd) {

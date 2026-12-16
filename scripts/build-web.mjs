@@ -32,8 +32,11 @@ patch(QX, 'async function Qx(e,a){let t=dS(e);a.set("reference",t);return window
 patch('var Xx={careers:"",enquiry:"",contact:"",manpower:""}', 'var Xx={careers:"live",enquiry:"live",contact:"live",manpower:"live"}', 'forms connected');
 patch(',Fs=10;', ',Fs=5;', 'CV max 5 MB (server limit)');
 patch('or DOCX, maximum 10 MB)', 'or DOCX, maximum 5 MB)', 'CV size text');
-// Quick enquiry is emailed as a general enquiry, which carries no attachment.
-patch('(0,Be.jsx)(Xs,{name:"cvFile",compact:!0,onFile:t.setCv,error:t.errors.cv}),', '', 'quick enquiry: no CV upload');
+// Corrections DOCX: keep the prototype's optional "Upload your CV" on the Enquire Now form
+// (forms.js sends it with the general enquiry; apps-script/Code.gs attaches it).
+// Corrections DOCX: remove the "Specialist services" band (Turbines, compressors, pumps and
+// mechanical seals · Explore Specialist Services · Industries) shown above "Contact us".
+patch('function Lt(){return(0,he.jsxs)("section"', 'function Lt(){return null}function Lt_removed(){return(0,he.jsxs)("section"', 'remove specialist services band');
 // The script needs years as a number (e.g. 7 or 7.5), not a band.
 patch('experience:{required:!0}', 'experience:{required:!0,minNum:0,maxNum:60}', 'experience validation');
 patch(
