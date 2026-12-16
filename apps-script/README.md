@@ -121,11 +121,10 @@ Each CV is then also saved as `YYYY-MM-DD_<ref>_<filename>`. Files inherit the f
 
 ## 6. Production checklist
 
-- [ ] Script deployed: Execute as **Me**, access **Anyone**. `setupTurbineer()` has been run.
-- [ ] `FORMS_ENDPOINT` set to the `/exec` URL. It is set already, for deployment `AKfycbx7Axv…` (owned by rankyoudigitalclient@gmail.com).
-- [ ] The latest `Code.gs` (all three forms, including the optional CV on Enquire Now and the `attached` count) is deployed as a **new version** of that deployment. Until then, Enquire Now CVs are not attached and the website tells the visitor so.
-- [ ] Local test (`npm start`): the Careers email with the CV, and both enquiry emails, received at the **stage** inbox. The CV opens.
-- [ ] Staging test (`npm run build:staging`): received at **rankyoudigitalclient@gmail.com**.
+- [x] Script deployed: Execute as **Me**, access **Anyone**. `setupTurbineer()` has been run.
+- [x] The forms endpoint (`web/forms.js`) is set to the `/exec` URL of deployment `AKfycbx7Axv…` (owned by rankyoudigitalclient@gmail.com).
+- [x] The latest `Code.gs` (all three forms, including the optional CV on Enquire Now and the `attached` count) is deployed as a **new version** of that deployment (16 Dec 2026).
+- [x] End-to-end test, 16 Dec 2026: Careers (1.2 MB PDF, 4.2 MB PDF, DOCX), Enquire Now (with and without CV), Contact Us and Request Manpower all received at **rankyoudigitalclient@gmail.com**, with every CV attached.
 - [ ] Live test, after approval to deploy: received at **turbineer_001@outlook.com**. Check Junk; mark it *Not junk* if needed.
 - [ ] Optional: Drive archive folder created, private, ID set.
 - [ ] Note the owning account's details. Its daily quota (100 on a free account) limits applications per day.
