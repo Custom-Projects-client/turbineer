@@ -7,7 +7,7 @@
  * only says which target ('stage' or 'live') to use.
  *
  *   Careers application   → CAREERS            (with CV)
- *   Enquire Now (quick)   → GENERAL_ENQUIRY    (optional CV attached)
+ *   Enquire Now (quick)   → GENERAL_ENQUIRY    (with CV, required)
  *   Contact Us enquiry    → GENERAL_ENQUIRY
  *   Request Manpower      → MANPOWER_ENQUIRY
  *
@@ -114,10 +114,11 @@
     });
   }
 
-  /** Enquire Now: optional CV, sent with the enquiry and attached to the email by the script. */
+  /** Enquire Now: required CV, sent with the enquiry and attached to the email by the script. */
   function quickEnquiry(fd) {
     var cv = fd.get('cv') || fd.get('cvFile');
     var hasCv = cv instanceof File && cv.size > 0;
+    if (!hasCv) return Promise.reject(new Error('Please attach your CV.'));
     var payload = {
       form: 'GENERAL_ENQUIRY',
       enquiry: {
@@ -126,11 +127,10 @@
         phone: get(fd, 'mobile'),
         subject: 'Enquire Now – website enquiry',
         message: cut('Qualification: ' + get(fd, 'qualification') +
-          (hasCv ? '\nCV uploaded: ' + cv.name : '') +
+          '\nCV uploaded: ' + cv.name +
           '\n\nSent from the "Enquire Now" form. Please contact this person on their mobile / WhatsApp number.', 2000),
       },
     };
-    if (!hasCv) return payload;
     return toBase64(cv).then(function (data) {
       payload.cv = { name: cv.name, type: cv.type, size: cv.size, data: data };
       return payload;
@@ -249,7 +249,7 @@
         payload.target = CONFIG.target;
         payload.startedAt = startedAt();
         payload.website = ''; // honeypot (always empty for people)
-        // Enquire Now: the CV is optional, so the email can go out without it. Only report full
+        // Enquire Now: the script can still email an enquiry whose CV it dropped. Only report full
         // success when the script confirms the file was attached ('nocv' tells the visitor otherwise).
         var cvSent = formKey === 'enquiry' && !!payload.cv;
         return post(payload).then(

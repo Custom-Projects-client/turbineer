@@ -40,6 +40,11 @@ patch(
   'children:t.result.mode==="sent"?"Our team will contact you on your mobile / WhatsApp number.":t.result.mode==="nocv"?`Your details reached our team and we will contact you on your mobile / WhatsApp number. However, we could not confirm that your CV was attached — please apply on the Careers page or email your CV to ${J.email}.`:',
   'enquire now: CV not confirmed message'
 );
+// Client correction (17 Dec 2026): the CV is mandatory on the Enquire Now form too.
+patch('qualification:{required:!0,min:2,max:120}},{cvRequired:!1})', 'qualification:{required:!0,min:2,max:120}},{cvRequired:!0})', 'enquire now: CV required');
+patch('(0,Be.jsx)(Xs,{name:"cvFile",compact:!0,onFile:t.setCv', '(0,Be.jsx)(Xs,{name:"cvFile",required:!0,compact:!0,onFile:t.setCv', 'enquire now: CV required marker');
+// Client correction (17 Dec 2026): the official company LinkedIn page, used by every LinkedIn link.
+patch(',_x="",De={', ',_x="https://www.linkedin.com/company/turbineer-industrial-services-pvt-ltd/",De={', 'linkedin company page');
 // Corrections DOCX: remove the "Specialist services" band (Turbines, compressors, pumps and
 // mechanical seals · Explore Specialist Services · Industries) shown above "Contact us".
 patch('function Lt(){return(0,he.jsxs)("section"', 'function Lt(){return null}function Lt_removed(){return(0,he.jsxs)("section"', 'remove specialist services band');
